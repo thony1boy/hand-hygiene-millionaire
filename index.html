@@ -1,0 +1,2984 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>潔手百萬富翁｜5月5日世界手衛生日有獎問答遊戲</title>
+  <meta name="description" content="醫院醫護人員5月5日世界手衛生日《百萬富翁》形式有獎問答遊戲，涵蓋WHO潔手五時刻、酒精搓手液及感染控制知識。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🏆 潔手百萬富翁｜5月5日世界手衛生日有獎問答遊戲" />
+  <meta property="og:description" content="歡迎同事挑戰10條醫護手衛生《百萬富翁》問答題！設有50:50、問觀眾及致電ICN三大錦囊，答題達標即獲抽獎資格！" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a1638' stroke='%23e5b84b' stroke-width='4'/%3E%3Cpath d='M32 12C32 12 18 29 18 39a14 14 0 0 0 28 0C46 29 32 12 32 12Z' fill='%2338bdf8' stroke='%23ffe699' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-deep: #040818;
+      --bg-mid: #0a1638;
+      --bg-stage: #0e2256;
+      --surface: rgba(10, 22, 56, 0.88);
+      --surface-solid: #0c1b42;
+      --surface-elevated: #12265a;
+      --gold-bright: #ffe699;
+      --gold: #e5b84b;
+      --gold-deep: #a6781e;
+      --cyan-glow: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.25);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --ok: #16a34a;
+      --ok-bright: #4ade80;
+      --warn: #d97706;
+      --warn-bright: #fbbf24;
+      --err: #dc2626;
+      --err-bright: #f87171;
+      --line: rgba(229, 184, 75, 0.35);
+      --line-blue: rgba(96, 165, 250, 0.32);
+      --radius: 14px;
+      --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 0%, #15347a 0%, #0a1638 48%, #040818 100%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle TV studio spotlight beams */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        conic-gradient(from 190deg at 50% -15%, transparent 0deg, rgba(56, 189, 248, 0.08) 14deg, transparent 28deg, transparent 60deg, rgba(229, 184, 75, 0.07) 75deg, transparent 90deg),
+        radial-gradient(circle at 50% 35%, rgba(30, 64, 175, 0.22), transparent 62%);
+      z-index: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Studio Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 10, 28, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #1e40af, #091436 72%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 14px rgba(229, 184, 75, 0.35), inset 0 0 10px rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .player-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(18, 38, 90, 0.9);
+      border: 1px solid var(--line-blue);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .player-pill.show { display: inline-flex; }
+    .player-pill strong { color: var(--gold-bright); font-weight: 700; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(14, 34, 86, 0.85);
+      border: 1px solid var(--line);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(25, 55, 130, 0.95);
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.muted {
+      border-color: rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    /* Main Container */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen { display: none; animation: fadeIn 0.35s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== LOBBY / REGISTRATION SCREEN ==================== */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-stage {
+      text-align: center;
+      padding: 16px 12px;
+    }
+
+    .medallion-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .medallion-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(229, 184, 75, 0.45);
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .medallion-ring-mid {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #1d4ed8 0%, #0b1c4d 62%, #050d26 100%);
+      box-shadow:
+        0 0 36px rgba(56, 189, 248, 0.35),
+        0 0 18px rgba(229, 184, 75, 0.45),
+        inset 0 0 26px rgba(56, 189, 248, 0.3);
+      display: grid;
+      place-items: center;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(229, 184, 75, 0.12);
+      border: 1px solid rgba(229, 184, 75, 0.42);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4.4vw, 46px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.18;
+      color: #ffffff;
+      text-shadow: 0 3px 18px rgba(56, 189, 248, 0.4), 0 1px 0 var(--gold-deep);
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--gold-bright);
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-soft);
+      max-width: 470px;
+      margin: 0 auto 22px;
+    }
+
+    .rules-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .rule-tile {
+      background: rgba(10, 24, 62, 0.78);
+      border: 1px solid var(--line-blue);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .rule-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .rule-label {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    /* Registration Card */
+    .studio-card {
+      background: linear-gradient(180deg, rgba(14, 32, 78, 0.94), rgba(7, 16, 44, 0.96));
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 230, 153, 0.2);
+    }
+
+    .card-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .field label .req { color: var(--gold-bright); margin-left: 2px; }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(4, 10, 28, 0.85);
+      border: 1.5px solid rgba(96, 165, 250, 0.38);
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input::placeholder { color: #64748b; }
+    .field select option { background: #0a1638; color: #f8fafc; }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.2);
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-error {
+      display: none;
+      font-size: 13px;
+      color: #fecaca;
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .form-error.show { display: block; }
+
+    .form-notice {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Classic Millionaire CTA Button */
+    .btn-gold {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--gold-bright);
+      background: linear-gradient(180deg, #f3c95b 0%, #c89222 52%, #9a6b12 100%);
+      color: #0b1224;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(229, 184, 75, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(229, 184, 75, 0.48);
+    }
+
+    .btn-gold:active { transform: translateY(0); }
+
+    .btn-secondary {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: rgba(14, 34, 86, 0.9);
+      color: var(--gold-bright);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(26, 56, 132, 0.95);
+      border-color: var(--gold-bright);
+    }
+
+    /* ==================== GAME ARENA SCREEN ==================== */
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Stage Top Status Strip */
+    .stage-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(9, 20, 52, 0.85);
+      border: 1px solid var(--line-blue);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .q-counter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1d4ed8, #1e3a8a);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-value-now {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-value-now span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .score-live {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-live strong { color: var(--gold-bright); }
+
+    .mobile-ladder-btn {
+      display: none;
+    }
+
+    /* Lifelines Bar */
+    .lifelines-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .lifeline-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 8px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at 50% 25%, #1d4ed8 0%, #0d1f52 75%);
+      border: 2px solid var(--gold);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .lifeline-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(229, 184, 75, 0.55);
+      filter: brightness(1.1);
+    }
+
+    .lifeline-btn:disabled, .lifeline-btn.used {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.75);
+      transform: none;
+    }
+
+    .lifeline-btn.used::after {
+      content: "";
+      position: absolute;
+      width: 72%;
+      height: 3px;
+      background: #ef4444;
+      transform: rotate(-16deg);
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    }
+
+    .lifeline-icon {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+
+    .lifeline-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    /* Classic Hexagonal Millionaire Question Box */
+    .question-frame-wrap {
+      position: relative;
+      padding: 2px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--gold), var(--gold-bright), var(--gold-deep));
+      clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0% 50%);
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .question-box {
+      background: radial-gradient(ellipse at 50% 15%, #16337a 0%, #0a1840 72%, #07112e 100%);
+      clip-path: polygon(23px 0%, calc(100% - 23px) 0%, 100% 50%, calc(100% - 23px) 100%, 23px 100%, 0% 50%);
+      padding: 28px 36px;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .question-topic {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan-glow);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.5;
+      max-width: 720px;
+    }
+
+    /* Lifeline Hint Banner (Audience / Phone ICN) */
+    .lifeline-panel {
+      display: none;
+      background: linear-gradient(180deg, rgba(13, 30, 74, 0.96), rgba(7, 16, 44, 0.96));
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .lifeline-panel.show { display: block; }
+
+    .lifeline-panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audience-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: end;
+      height: 112px;
+      padding-top: 12px;
+    }
+
+    .aud-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .aud-pct {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .aud-bar-track {
+      width: 34px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 6px 6px 2px 2px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .aud-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #38bdf8, #1d4ed8);
+      border-radius: 4px 4px 0 0;
+      transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aud-letter {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .icn-quote {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.6;
+      background: rgba(4, 12, 34, 0.65);
+      border-left: 3px solid var(--cyan-glow);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Answer Grid (A / B / C / D Millionaire Lozenges) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-wrap {
+      padding: 2px;
+      background: linear-gradient(90deg, rgba(229, 184, 75, 0.65), rgba(255, 230, 153, 0.9), rgba(229, 184, 75, 0.65));
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+      transition: transform 0.14s ease, filter 0.14s ease, opacity 0.25s ease;
+    }
+
+    .option-wrap:hover:not(.disabled) {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 12px rgba(229, 184, 75, 0.45));
+    }
+
+    .option-wrap.eliminated {
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 24px;
+      border: none;
+      background: linear-gradient(180deg, #10255d 0%, #081538 100%);
+      clip-path: polygon(17px 0%, calc(100% - 17px) 0%, 100% 50%, calc(100% - 17px) 100%, 17px 100%, 0% 50%);
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #1b3d8f 0%, #0f245c 100%);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 15px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .opt-text { line-height: 1.38; }
+
+    /* Locked / Final Answer Orange State */
+    .option-wrap.locked {
+      background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b);
+      animation: pulseLock 0.45s ease-in-out infinite alternate;
+    }
+
+    .option-wrap.locked .option-btn {
+      background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+      color: #ffffff;
+    }
+
+    .option-wrap.locked .opt-key { color: #fef3c7; }
+
+    @keyframes pulseLock {
+      from { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5)); }
+      to { filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.95)); }
+    }
+
+    /* Correct Green State */
+    .option-wrap.correct {
+      background: linear-gradient(90deg, #16a34a, #86efac, #16a34a);
+      filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.65));
+    }
+
+    .option-wrap.correct .option-btn {
+      background: linear-gradient(180deg, #15803d 0%, #14532d 100%);
+      color: #ffffff;
+    }
+
+    .option-wrap.correct .opt-key { color: #bbf7d0; }
+
+    /* Wrong Red State */
+    .option-wrap.wrong {
+      background: linear-gradient(90deg, #dc2626, #fca5a5, #dc2626);
+    }
+
+    .option-wrap.wrong .option-btn {
+      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+      color: #ffffff;
+    }
+
+    .option-wrap.wrong .opt-key { color: #fecaca; }
+
+    /* Explanation Card (After Answer Reveal) */
+    .explain-card {
+      display: none;
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1.5px solid var(--line);
+      background: linear-gradient(180deg, rgba(13, 30, 74, 0.96), rgba(7, 17, 46, 0.98));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.28s ease;
+    }
+
+    .explain-card.show { display: block; }
+    .explain-card.is-right { border-color: rgba(74, 222, 128, 0.65); }
+    .explain-card.is-wrong { border-color: rgba(248, 113, 113, 0.65); }
+
+    .explain-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .explain-verdict {
+      font-size: 17px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .explain-card.is-right .explain-verdict { color: var(--ok-bright); }
+    .explain-card.is-wrong .explain-verdict { color: var(--err-bright); }
+
+    .explain-points {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(229, 184, 75, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(229, 184, 75, 0.4);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .explain-body {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .explain-body strong { color: var(--gold-bright); }
+
+    .explain-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .explain-actions .btn-gold {
+      width: auto;
+      min-width: 190px;
+      padding: 11px 22px;
+      font-size: 15px;
+    }
+
+    /* Prize Ladder Sidebar */
+    .ladder-card {
+      background: linear-gradient(180deg, rgba(11, 24, 62, 0.94), rgba(5, 12, 34, 0.96));
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .ladder-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.25);
+    }
+
+    .ladder-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.05em;
+    }
+
+    .ladder-pass-note {
+      font-size: 12px;
+      color: var(--cyan-glow);
+      font-weight: 600;
+    }
+
+    .ladder-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ladder-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .ladder-row.milestone {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .ladder-row.current {
+      background: linear-gradient(90deg, #d97706, #f59e0b, #d97706);
+      color: #0b1224;
+      font-weight: 900;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+      transform: scale(1.02);
+    }
+
+    .ladder-row.passed {
+      background: rgba(22, 163, 74, 0.22);
+      color: #bbf7d0;
+    }
+
+    .ladder-row.missed {
+      background: rgba(220, 38, 38, 0.14);
+      color: #fca5a5;
+      opacity: 0.78;
+    }
+
+    .ladder-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ladder-num {
+      width: 22px;
+      text-align: right;
+      opacity: 0.9;
+    }
+
+    .ladder-mark {
+      width: 16px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* ==================== RESULT / LUCKY DRAW SCREEN ==================== */
+    .result-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .result-hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .trophy-circle {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-bright);
+      background: radial-gradient(circle at 35% 30%, #1d4ed8, #081538);
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      box-shadow: 0 0 30px rgba(229, 184, 75, 0.45);
+    }
+
+    .result-rank {
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .result-sub {
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background: rgba(6, 15, 42, 0.85);
+      border: 1px solid var(--line-blue);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Lucky Draw Voucher Ticket */
+    .ticket-box {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      border: 2px dashed var(--gold);
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.14), rgba(14, 34, 86, 0.88));
+    }
+
+    .ticket-box.not-qualified {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .ticket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .ticket-status {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ok-bright);
+    }
+
+    .ticket-box.not-qualified .ticket-status {
+      color: var(--warn-bright);
+    }
+
+    .ticket-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(4, 10, 28, 0.9);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+
+    .ticket-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .ticket-meta strong { color: #ffffff; }
+
+    .sync-badge {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--cyan-glow);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .result-actions > button { flex: 1; min-width: 180px; }
+
+    /* Review Accordion */
+    .review-section {
+      margin-top: 20px;
+      border-top: 1px solid var(--line-blue);
+      padding-top: 16px;
+    }
+
+    .review-toggle {
+      width: 100%;
+      background: rgba(9, 20, 52, 0.85);
+      border: 1px solid var(--line-blue);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .review-list {
+      display: none;
+      margin-top: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-list.show { display: flex; }
+
+    .review-item {
+      background: rgba(5, 13, 36, 0.85);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--ok);
+      font-size: 13px;
+    }
+
+    .review-item.wrong { border-left-color: var(--err); }
+    .review-q { font-weight: 700; color: #ffffff; margin-bottom: 5px; }
+    .review-ans { color: var(--text-soft); margin-bottom: 4px; }
+    .review-exp { color: var(--text-muted); font-size: 12px; line-height: 1.55; }
+
+    /* ==================== MODAL (ADMIN + MOBILE LADDER) ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 20, 0.82);
+      backdrop-filter: blur(6px);
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0a173b;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-box.compact { max-width: 420px; }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(18, 38, 90, 0.8);
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-blue);
+      background: rgba(6, 15, 42, 0.8);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0b1224;
+      border-color: var(--gold-bright);
+    }
+
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: rgba(5, 13, 36, 0.85);
+      border: 1px solid var(--line-blue);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .toolbar input[type="search"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(4, 10, 28, 0.9);
+      border: 1px solid var(--line-blue);
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(18, 40, 98, 0.9);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-sm:hover { border-color: var(--gold-bright); background: #1d4ed8; }
+    .btn-sm.primary { background: var(--gold); color: #0b1224; border-color: var(--gold-bright); }
+    .btn-sm.danger { border-color: rgba(248, 113, 113, 0.6); color: #fecaca; background: rgba(127, 29, 29, 0.55); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line-blue);
+      border-radius: 12px;
+      background: rgba(4, 10, 28, 0.78);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 700px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    th {
+      background: rgba(18, 38, 90, 0.85);
+      color: var(--gold-bright);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    td { color: #e2e8f0; font-variant-numeric: tabular-nums; }
+
+    .badge-pass {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.25);
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .badge-fail {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .draw-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(4, 10, 28, 0.78);
+      border: 1.5px dashed var(--gold);
+      border-radius: 14px;
+    }
+
+    .draw-display {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(29, 78, 216, 0.35), rgba(4, 10, 28, 0.9));
+      border: 1px solid var(--line-blue);
+    }
+
+    .draw-winner-name {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .draw-winner-info {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .code-block {
+      background: #040818;
+      border: 1px solid var(--line-blue);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #93c5fd;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 12px 16px 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 960px) {
+      .lobby-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .ladder-desktop {
+        display: none;
+      }
+
+      .mobile-ladder-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 12px; }
+      .brand-sub { display: none; }
+      .main { padding: 14px 12px 28px; }
+      .studio-card { padding: 18px 16px; }
+      .field-row-2 { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .question-frame-wrap {
+        clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+      }
+      .question-box {
+        clip-path: polygon(13px 0%, calc(100% - 13px) 0%, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0% 50%);
+        padding: 20px 22px;
+        min-height: 112px;
+      }
+      .option-btn { padding: 12px 20px; min-height: 56px; font-size: 14px; }
+      .result-stats { grid-template-columns: 1fr; }
+      .ticket-meta { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .medallion-wrap { width: 142px; height: 142px; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Persistent Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 6.5 9.1 6.5 13.6C6.5 16.9 9 19.5 12 19.5C15 19.5 17.5 16.9 17.5 13.6C17.5 9.1 12 2.5 12 2.5Z" fill="#38bdf8" stroke="#ffe699" stroke-width="1.6"/>
+            <path d="M9.6 14.1C9.6 15.5 10.6 16.6 12 16.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">潔手百萬富翁</div>
+          <div class="brand-sub">5月5日 世界手衛生日 · 醫護有獎問答遊戲</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="playerPill" class="player-pill">
+          <span id="playerPillText"></span>
+        </div>
+        <button id="audioToggleBtn" class="icon-btn" type="button" aria-label="切換音效">
+          <span id="audioIcon">🔊</span>
+          <span id="audioLabel">音效開</span>
+        </button>
+        <button id="adminOpenBtn" class="icon-btn" type="button">
+          <span>⚙️</span>
+          <span>管理員後台</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- ==================== SCREEN 1: REGISTRATION LOBBY ==================== -->
+      <section id="screenLobby" class="screen active" aria-labelledby="mainHeading">
+        <div class="lobby-grid">
+          <div class="hero-stage">
+            <div class="medallion-wrap" aria-hidden="true">
+              <div class="medallion-ring-outer"></div>
+              <div class="medallion-ring-mid">
+                <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="34" stroke="#ffe699" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <path d="M40 12C40 12 21 34 21 47.5C21 58.3 29.5 67 40 67C50.5 67 59 58.3 59 47.5C59 34 40 12 40 12Z" fill="url(#dropGrad)" stroke="#ffe699" stroke-width="2.4"/>
+                  <path d="M31 48C31 53.2 35 57.5 40 57.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M55 18L57 22L61 24L57 26L55 30L53 26L49 24L53 22L55 18Z" fill="#ffe699"/>
+                  <path d="M22 24L23.2 26.8L26 28L23.2 29.2L22 32L20.8 29.2L18 28L20.8 26.8L22 24Z" fill="#38bdf8"/>
+                  <defs>
+                    <linearGradient id="dropGrad" x1="40" y1="12" x2="40" y2="67" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38bdf8"/>
+                      <stop offset="1" stop-color="#1d4ed8"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            <div class="hero-kicker">WHO World Hand Hygiene Day · May 5</div>
+            <h1 id="mainHeading" class="hero-title">潔手<span>百萬富翁</span></h1>
+            <p class="hero-desc">
+              歡迎各位醫院同事挑戰《百萬富翁》手衛生有獎問答！完成 10 條醫護手衛生知識題，達標即可獲得抽獎資格，齊齊實踐潔手拯救生命。
+            </p>
+
+            <div class="rules-strip">
+              <div class="rule-tile">
+                <div class="rule-num">10 題</div>
+                <div class="rule-label">醫護手衛生挑戰</div>
+              </div>
+              <div class="rule-tile">
+                <div class="rule-num">3 大錦囊</div>
+                <div class="rule-label">50:50 · 觀眾 · ICN</div>
+              </div>
+              <div class="rule-tile">
+                <div class="rule-num" id="lobbyPassRule">≥ 7 題</div>
+                <div class="rule-label">即獲大獎抽獎資格</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <h2 class="card-heading">參加者登記</h2>
+            <p class="card-sub">請先填寫以下資料以記錄成績及聯絡領獎（資料僅供是次手衛生日活動使用）</p>
+
+            <form id="regForm" class="form-grid" novalidate>
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="inputName">姓名 (Name)<span class="req">*</span></label>
+                  <input id="inputName" type="text" placeholder="例如：陳大文" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="inputStaffId">員工編號 (Staff ID)<span class="req">*</span></label>
+                  <input id="inputStaffId" type="text" placeholder="例如：HA12345" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="selectDept">工作部門 (Department)<span class="req">*</span></label>
+                <select id="selectDept" required>
+                  <option value="">請選擇所屬部門...</option>
+                  <option value="內科部 (Medicine)">內科部 (Medicine)</option>
+                  <option value="外科部 (Surgery)">外科部 (Surgery)</option>
+                  <option value="急症室 (A&amp;E)">急症室 (A&amp;E)</option>
+                  <option value="深切治療部 (ICU / HDU)">深切治療部 (ICU / HDU)</option>
+                  <option value="骨科及創傷科 (O&amp;T)">骨科及創傷科 (O&amp;T)</option>
+                  <option value="兒科 (Paediatrics)">兒科 (Paediatrics)</option>
+                  <option value="婦產科 (O&amp;G)">婦產科 (O&amp;G)</option>
+                  <option value="手術室及麻醉科 (OT / Anaesthesia)">手術室及麻醉科 (OT / Anaesthesia)</option>
+                  <option value="專科門診部 (SOPD)">專科門診部 (SOPD)</option>
+                  <option value="藥劑部 (Pharmacy)">藥劑部 (Pharmacy)</option>
+                  <option value="放射診斷部 (Radiology)">放射診斷部 (Radiology)</option>
+                  <option value="專職醫療部 (Allied Health - PT/OT/ST)">專職醫療部 (Allied Health - PT/OT/ST)</option>
+                  <option value="病理及化驗部 (Pathology)">病理及化驗部 (Pathology)</option>
+                  <option value="感染控制組 (ICT)">感染控制組 (ICT)</option>
+                  <option value="行政及支援服務部 (Admin &amp; Support)">行政及支援服務部 (Admin &amp; Support)</option>
+                  <option value="__OTHER__">其他部門（請自行填寫）</option>
+                </select>
+              </div>
+
+              <div id="otherDeptWrap" class="field" style="display:none;">
+                <label for="inputOtherDept">請輸入工作部門<span class="req">*</span></label>
+                <input id="inputOtherDept" type="text" placeholder="例如：中央消毒物品供應部 (CSSD)" />
+              </div>
+
+              <div class="field">
+                <label for="inputPhone">聯絡電話 / 內線 (Contact Phone)<span class="req">*</span></label>
+                <input id="inputPhone" type="tel" placeholder="例如：9123 4567 或 內線 2345" autocomplete="tel" required />
+              </div>
+
+              <div id="regError" class="form-error" role="alert"></div>
+
+              <button id="startGameBtn" class="btn-gold" type="submit">
+                開始挑戰 · 進入百萬富翁舞台
+              </button>
+              <p class="form-notice">
+                💡 趣味教學模式：每題作答後均附手衛生專業解說，答錯亦可繼續完成全部 10 題。
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: GAME ARENA ==================== -->
+      <section id="screenGame" class="screen" aria-label="百萬富翁答題舞台">
+        <div class="game-layout">
+          <div class="stage-col">
+            <!-- Status Bar -->
+            <div class="stage-status">
+              <div class="q-counter">
+                <span id="qBadge" class="q-badge">第 1 / 10 題</span>
+                <div class="q-value-now"><span>本題獎金</span><span id="qPrizeNow">HK$ 1,000</span></div>
+              </div>
+              <div class="score-live">
+                <span>已答對 <strong id="liveCorrect">0</strong> 題</span>
+                <span>累積 <strong id="liveMoney">HK$ 0</strong></span>
+                <button id="mobileLadderOpenBtn" class="icon-btn mobile-ladder-btn" type="button">🏆 獎金階梯</button>
+              </div>
+            </div>
+
+            <!-- 3 Lifelines -->
+            <div class="lifelines-bar" role="group" aria-label="三大錦囊">
+              <button id="life5050" class="lifeline-btn" type="button">
+                <span class="lifeline-icon">50 : 50</span>
+                <span class="lifeline-name">刪去兩個錯項</span>
+              </button>
+              <button id="lifeAudience" class="lifeline-btn" type="button">
+                <span class="lifeline-icon">📊 觀眾</span>
+                <span class="lifeline-name">問現場醫護</span>
+              </button>
+              <button id="lifePhone" class="lifeline-btn" type="button">
+                <span class="lifeline-icon">📞 ICN</span>
+                <span class="lifeline-name">致電感染控制護士</span>
+              </button>
+            </div>
+
+            <!-- Hexagonal Question Box -->
+            <div class="question-frame-wrap">
+              <div class="question-box">
+                <div id="questionTopic" class="question-topic">WHO 世界手衛生日</div>
+                <div id="questionText" class="question-text">題目載入中...</div>
+              </div>
+            </div>
+
+            <!-- Lifeline Output Panel -->
+            <div id="lifelinePanel" class="lifeline-panel" aria-live="polite"></div>
+
+            <!-- A / B / C / D Options -->
+            <div id="optionsGrid" class="options-grid" role="group" aria-label="作答選項"></div>
+
+            <!-- Post-Answer Educational Explanation -->
+            <div id="explainCard" class="explain-card" aria-live="polite">
+              <div class="explain-top">
+                <div id="explainVerdict" class="explain-verdict"></div>
+                <div id="explainPoints" class="explain-points"></div>
+              </div>
+              <div id="explainBody" class="explain-body"></div>
+              <div class="explain-actions">
+                <button id="nextQuestionBtn" class="btn-gold" type="button">下一題 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Prize Ladder Sidebar -->
+          <aside class="ladder-card ladder-desktop" aria-label="獎金階梯">
+            <div class="ladder-header">
+              <span class="ladder-title">百萬獎金階梯</span>
+              <span id="ladderPassBadge" class="ladder-pass-note">答對 7 題即抽獎</span>
+            </div>
+            <ul id="ladderDesktopList" class="ladder-list"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: RESULTS & LUCKY DRAW TICKET ==================== -->
+      <section id="screenResult" class="screen" aria-label="成績結算">
+        <div class="result-wrap studio-card">
+          <div class="result-hero">
+            <div id="resultTrophy" class="trophy-circle">🏆</div>
+            <h2 id="resultRank" class="result-rank">百萬潔手大贏家</h2>
+            <p id="resultSubtitle" class="result-sub"></p>
+          </div>
+
+          <div class="result-stats">
+            <div class="stat-box">
+              <div id="resScore" class="stat-val">10 / 10</div>
+              <div class="stat-lbl">答對題數</div>
+            </div>
+            <div class="stat-box">
+              <div id="resPrize" class="stat-val">HK$ 1,000,000</div>
+              <div class="stat-lbl">最高挑戰獎金</div>
+            </div>
+            <div class="stat-box">
+              <div id="resTime" class="stat-val">01:24</div>
+              <div class="stat-lbl">完成時間</div>
+            </div>
+          </div>
+
+          <div id="ticketBox" class="ticket-box">
+            <div class="ticket-head">
+              <div id="ticketStatus" class="ticket-status">🎉 恭喜！已自動獲得大獎抽獎資格</div>
+              <div id="ticketCode" class="ticket-code">HH05-0001</div>
+            </div>
+            <div id="ticketMeta" class="ticket-meta"></div>
+            <div id="syncStatus" class="sync-badge"></div>
+          </div>
+
+          <div class="result-actions">
+            <button id="replaySameBtn" class="btn-secondary" type="button">🔄 同一同事再挑戰一次</button>
+            <button id="newPlayerBtn" class="btn-gold" type="button">👤 下一位同事參加</button>
+          </div>
+
+          <div class="review-section">
+            <button id="reviewToggleBtn" class="review-toggle" type="button">
+              <span>📖 檢視全部 10 題答案及手衛生解說</span>
+              <span id="reviewArrow">▼</span>
+            </button>
+            <div id="reviewList" class="review-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      5月5日 世界手衛生日 · 醫院感染控制推廣活動｜依據 WHO《醫療衛生手衛生指引》及衛生防護中心 (CHP) 標準編製
+    </footer>
+  </div>
+
+  <!-- Mobile Prize Ladder Modal -->
+  <div id="mobileLadderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="獎金階梯">
+    <div class="modal-box compact">
+      <div class="modal-head">
+        <div class="modal-title">🏆 百萬獎金階梯</div>
+        <button id="mobileLadderCloseBtn" class="close-btn" type="button" aria-label="關閉">×</button>
+      </div>
+      <ul id="ladderMobileList" class="ladder-list"></ul>
+    </div>
+  </div>
+
+  <!-- Admin PIN Gate Modal -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="管理員驗證">
+    <div class="modal-box compact">
+      <div class="modal-head">
+        <div class="modal-title">🔐 管理員登入</div>
+        <button id="pinCloseBtn" class="close-btn" type="button" aria-label="關閉">×</button>
+      </div>
+      <form id="pinForm" class="form-grid">
+        <div class="field">
+          <label for="pinInput">請輸入管理員密碼（預設：0505）</label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="輸入 4 位數字密碼" autocomplete="off" required />
+        </div>
+        <div id="pinError" class="form-error">密碼不正確，請重試。</div>
+        <button class="btn-gold" type="submit">進入管理員後台</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="管理員後台">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">⚙️ 手衛生日活動管理員後台</div>
+        <button id="adminCloseBtn" class="close-btn" type="button" aria-label="關閉">×</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="records" type="button">📋 參加紀錄及匯出</button>
+        <button class="tab-btn" data-tab="draw" type="button">🎰 現場抽獎機</button>
+        <button class="tab-btn" data-tab="sheets" type="button">☁️ 串接 Google Sheets</button>
+        <button class="tab-btn" data-tab="settings" type="button">🔧 活動設定</button>
+      </div>
+
+      <!-- Tab 1: Records & CSV Export -->
+      <div id="tab-records" class="admin-pane active">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div id="kpiTotal" class="kpi-num">0</div><div class="kpi-lbl">總參與人次</div></div>
+          <div class="kpi-card"><div id="kpiQualified" class="kpi-num">0</div><div class="kpi-lbl">合資格抽獎</div></div>
+          <div class="kpi-card"><div id="kpiAvg" class="kpi-num">0.0</div><div class="kpi-lbl">平均答對題數</div></div>
+          <div class="kpi-card"><div id="kpiPassRate" class="kpi-num">0%</div><div class="kpi-lbl">達標率</div></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="adminSearch" type="search" placeholder="搜尋姓名、員工編號、部門或抽獎編號..." />
+          <label style="font-size:12px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input id="filterQualifiedOnly" type="checkbox" /> 只顯示合資格
+          </label>
+          <button id="exportCsvBtn" class="btn-sm primary" type="button">📥 匯出 Excel / CSV</button>
+          <button id="seedDemoBtn" class="btn-sm" type="button">✨ 加入示範資料</button>
+          <button id="clearRecordsBtn" class="btn-sm danger" type="button">🗑️ 清空紀錄</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>提交時間</th>
+                <th>抽獎編號</th>
+                <th>姓名</th>
+                <th>員工編號</th>
+                <th>工作部門</th>
+                <th>聯絡電話</th>
+                <th>答對</th>
+                <th>抽獎資格</th>
+                <th>用時</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Live Lucky Draw -->
+      <div id="tab-draw" class="admin-pane">
+        <div class="draw-box">
+          <h3 style="color:var(--gold-bright);font-size:18px;margin-bottom:4px;">🎉 世界手衛生日 · 幸運大抽獎</h3>
+          <p id="drawPoolInfo" style="font-size:13px;color:var(--text-soft);">系統會自動按員工編號去重，從所有達標同事中隨機抽出得獎者。</p>
+          <div class="draw-display">
+            <div id="drawWinnerName" class="draw-winner-name">準備抽獎</div>
+            <div id="drawWinnerInfo" class="draw-winner-info">按下下方按鈕隨機抽出幸運同事</div>
+          </div>
+          <button id="spinDrawBtn" class="btn-gold" style="max-width:280px;" type="button">🎰 立即抽出幸運兒！</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Google Sheets Webhook Integration -->
+      <div id="tab-sheets" class="admin-pane">
+        <div class="form-grid">
+          <div class="field">
+            <label for="sheetUrlInput">Google Apps Script Web App URL（留空則僅儲存於本機瀏覽器）</label>
+            <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="saveSheetUrlBtn" class="btn-sm primary" type="button">💾 儲存網址</button>
+            <button id="copyGasCodeBtn" class="btn-sm" type="button">📋 複製 Google Apps Script 程式碼</button>
+          </div>
+          <div id="sheetSaveMsg" style="font-size:13px;color:var(--ok-bright);"></div>
+
+          <div style="font-size:13px;color:var(--text-soft);line-height:1.65;">
+            <strong style="color:var(--gold-bright);">4 步連接 Google Sheets（免費、免伺服器，適合全院同事手機掃 QR Code 玩）：</strong><br />
+            1. 開啟一個新的 Google 試算表（Google Sheets），點選上方選單「擴充功能」→「Apps Script」。<br />
+            2. 貼上下方程式碼並儲存，再按右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式 (Web App)」。<br />
+            3. 「執行身分」選「我」，「誰可以存取」選「所有人 (Anyone)」，按部署並複製產生的網址。<br />
+            4. 將網址貼到上方輸入欄（或直接填入 HTML 檔案頂部的 <code>DEFAULT_GOOGLE_SHEET_URL</code> 常數），以後每位同事提交後會自動實時寫入 Google 試算表！
+          </div>
+
+          <pre id="gasCodePre" class="code-block">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      '提交時間', '抽獎編號', '姓名', '員工編號', '工作部門',
+      '聯絡電話', '答對題數', '總題數', '最高獎金', '抽獎資格',
+      '已用錦囊', '作答秒數'
+    ]);
+  }
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    d.timestamp, d.ticketCode, d.name, d.staffId, d.department,
+    d.phone, d.score, d.totalQuestions, d.prizeLabel,
+    d.qualified ? '合資格' : '未達標', d.lifelinesUsed, d.durationSec
+  ]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+
+      <!-- Tab 4: Settings -->
+      <div id="tab-settings" class="admin-pane">
+        <div class="form-grid" style="max-width:460px;">
+          <div class="field">
+            <label for="settingPassScore">獲得抽獎資格所需最低答對題數（1–10 題）</label>
+            <input id="settingPassScore" type="number" min="1" max="10" value="7" />
+          </div>
+          <div class="field">
+            <label for="settingPin">更改管理員密碼（4 位以上數字／文字）</label>
+            <input id="settingPin" type="text" placeholder="留空則保留現有密碼" />
+          </div>
+          <button id="saveSettingsBtn" class="btn-sm primary" style="width:fit-content;" type="button">💾 儲存活動設定</button>
+          <div id="settingsSaveMsg" style="font-size:13px;color:var(--ok-bright);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================================
+       *  ORGANIZER QUICK CONFIG (如部署給全院同事使用，可將 Google Apps Script 網址直接貼於此)
+       * ========================================================================= */
+      const DEFAULT_GOOGLE_SHEET_URL = ''; // 例如: 'https://script.google.com/macros/s/xxxx/exec'
+      const STORAGE_KEYS = {
+        records: 'hh_millionaire_records_v1',
+        settings: 'hh_millionaire_settings_v1'
+      };
+
+      const PRIZE_LADDER = [
+        { q: 1,  amount: 1000,    label: 'HK$ 1,000',     milestone: false },
+        { q: 2,  amount: 2000,    label: 'HK$ 2,000',     milestone: false },
+        { q: 3,  amount: 5000,    label: 'HK$ 5,000',     milestone: false },
+        { q: 4,  amount: 10000,   label: 'HK$ 10,000',    milestone: false },
+        { q: 5,  amount: 50000,   label: 'HK$ 50,000',    milestone: true  },
+        { q: 6,  amount: 100000,  label: 'HK$ 100,000',   milestone: false },
+        { q: 7,  amount: 200000,  label: 'HK$ 200,000',   milestone: false },
+        { q: 8,  amount: 500000,  label: 'HK$ 500,000',   milestone: false },
+        { q: 9,  amount: 800000,  label: 'HK$ 800,000',   milestone: false },
+        { q: 10, amount: 1000000, label: 'HK$ 1,000,000', milestone: true  }
+      ];
+
+      /* =========================================================================
+       *  10 HOSPITAL HAND HYGIENE QUESTIONS (WHO & CHP EVIDENCE-BASED)
+       * ========================================================================= */
+      const QUESTIONS = [
+        {
+          topic: '世界手衛生日 · 基礎認識',
+          question: '世界衛生組織（WHO）將每年的哪一天定為「世界手衛生日」（World Hand Hygiene Day），呼籲全球醫護人員以潔手拯救生命？',
+          options: ['3月5日', '5月5日', '7月5日', '10月15日'],
+          correct: 1,
+          icnHint: '陳姑娘提示：「記住我哋雙手各有 5 隻手指，仲有『潔手 5 時刻』，所以日期係兩個 5 字！10月15日係面向公眾嘅全球洗手日。」',
+          explanation: 'WHO 自 2009 年起將每年 <strong>5月5日</strong> 定為「世界手衛生日」（World Hand Hygiene Day），象徵雙手各有五指及「潔手五時刻（WHO 5 Moments）」。'
+        },
+        {
+          topic: 'WHO 潔手五時刻 (5 Moments)',
+          question: '根據世界衛生組織「潔手五時刻」（WHO 5 Moments for Hand Hygiene），以下哪一項【不屬於】這五個臨床關鍵時刻？',
+          options: [
+            '接觸病人前（Before touching a patient）',
+            '執行清潔／無菌操作前（Before clean/aseptic procedure）',
+            '進入醫院正門大堂前（Before entering the hospital lobby）',
+            '接觸病人周圍環境後（After touching patient surroundings）'
+          ],
+          correct: 2,
+          icnHint: '陳姑娘提示：「WHO 五時刻全部都圍繞住『病人』同『病人區（Patient Zone）』，有一個選項係講公共大堂範圍。」',
+          explanation: 'WHO「潔手五時刻」為：<strong>(1) 接觸病人前、(2) 執行清潔／無菌操作前、(3) 接觸體液風險後、(4) 接觸病人後、(5) 接觸病人周圍環境後</strong>。進入大堂前雖屬良好衛生習慣，但並非臨床五時刻之一。'
+        },
+        {
+          topic: '酒精搓手液 (ABHR) 正確用法',
+          question: '醫護人員在臨床使用酒精搓手液（ABHR）進行手部衛生時，整個搓手程序（直至雙手乾透）一般應持續多久？',
+          options: [
+            '5 至 10 秒',
+            '20 至 30 秒',
+            '60 至 90 秒',
+            '至少 2 分鐘'
+          ],
+          correct: 1,
+          icnHint: '陳姑娘提示：「用梘液同清水洗手全程約 40–60 秒；用酒精搓手液就快一半左右，夠時間搓勻七個步驟同乾透！」',
+          explanation: '根據 WHO 指引，使用酒精搓手液（ABHR）須取足夠份量覆蓋雙手所有表面並揉搓 <strong>20 至 30 秒</strong>直至乾透；使用梘液及清水洗手則需 <strong>40 至 60 秒</strong>。'
+        },
+        {
+          topic: 'ABHR vs 梘液清水洗手',
+          question: '在以下哪種臨床情況下，醫護人員【必須】使用梘液及清水洗手，而不能單以酒精搓手液（ABHR）代替？',
+          options: [
+            '替病人量度血壓前',
+            '調整病人點滴架位置後',
+            '雙手有肉眼可見的污垢、血液或體液污染時',
+            '觸摸完病人病歷夾後'
+          ],
+          correct: 2,
+          icnHint: '陳姑娘提示：「酒精雖然殺菌力強，但如果雙手沾有明顯有機物或污漬，酒精穿透唔到，一定要用梘液同流動清水沖洗！」',
+          explanation: '當雙手有<strong>肉眼可見的污垢（visibly soiled）、沾有血液或其他體液</strong>時，必須以梘液及清水徹底洗手。當雙手無明顯污垢時，ABHR 則是常規臨床潔手的首選。'
+        },
+        {
+          topic: '醫療手套與手部衛生 ★ 保險線題',
+          question: '關於醫護人員佩戴即棄醫療手套（Medical Gloves）與手部衛生的關係，以下哪項描述最正確？',
+          options: [
+            '戴上手套即可完全取代潔手，無需再使用搓手液',
+            '只要手套沒有破損，可用酒精搓手液搓洗手套後繼續護理下一位病人',
+            '戴手套前及脫下手套後，仍須按「潔手五時刻」執行手部衛生',
+            '只需在脫下手套後潔手，戴手套前一律不需要潔手'
+          ],
+          correct: 2,
+          icnHint: '陳姑娘提示：「手套永遠唔可以代替潔手！脫手套嗰刻隻手好易被手套外面污染，而且酒精會損壞即棄手套材質。」',
+          explanation: '手套可能存在微細針孔，且脫手套過程中雙手極易受污染；因此<strong>戴手套前（按五時刻需要）及脫下手套後均必須潔手</strong>，切勿重複使用手套或用酒精搓洗手套。'
+        },
+        {
+          topic: '潔手七步法 · 常見盲點',
+          question: '進行「潔手七步法」（掌、背、縫、指背、拇指、指尖、手腕）時，臨床審核顯示醫護人員最容易遺漏清潔的手部死角通常是哪裡？',
+          options: [
+            '手掌中央',
+            '拇指、指尖及指縫',
+            '前臂中段',
+            '手肘外側'
+          ],
+          correct: 1,
+          icnHint: '陳姑娘提示：「我哋平時做螢光劑測試（UV Glow Test），最多同事漏咗洗乾淨嘅位置係手指頭、大拇指同手指罅！」',
+          explanation: '多項感染控制螢光測試研究指出，<strong>拇指、指尖（指甲邊緣）及指縫</strong>最容易被忽略，而指尖更是接觸病人及醫療儀器最頻繁的部位，潔手時必須重點揉搓。'
+        },
+        {
+          topic: '高風險病原體 · 感染控制',
+          question: '護理確診或懷疑感染「艱難梭菌」（Clostridioides difficile，簡稱 C. diff）腹瀉病人後，為何指引建議優先使用梘液及清水洗手？',
+          options: [
+            '酒精會刺激艱難梭菌加速繁殖',
+            '艱難梭菌會產生芽孢（Spores），酒精無法有效殺滅芽孢，需靠水流及摩擦沖走',
+            '酒精搓手液會令病人出現皮膚過敏',
+            '普通梘液的酸鹼度可直接溶解所有細菌芽孢'
+          ],
+          correct: 1,
+          icnHint: '陳姑娘提示：「C. diff 最難纏嘅地方係佢會形成堅固嘅『芽孢（Spores）』，酒精對芽孢無效，必須靠水流同搓洗物理沖走。」',
+          explanation: '酒精無法有效殺滅 <strong>Clostridioides difficile 的芽孢（Spores）</strong>。以梘液配合流動清水及機械摩擦洗手，能有效將芽孢從手部皮膚物理沖走，減低院內傳播風險。'
+        },
+        {
+          topic: '前臂以下無飾物 (Bare Below the Elbows)',
+          question: '醫護人員在病房執行臨床護理時，為確保手部衛生效能及符合「前臂以下無飾物」（BBE）原則，以下哪項做法符合感染控制標準？',
+          options: [
+            '佩戴鑽石戒指及手錶，潔手時連同飾物一起搓洗即可',
+            '保持天然指甲短於 0.5 厘米，且不佩戴人造指甲或凝膠美甲（Gel 甲）',
+            '只要塗上透明指甲油，便完全不會藏匿細菌',
+            '留長指甲但每次接觸病人時佩戴雙層手套即可'
+          ],
+          correct: 1,
+          icnHint: '陳姑娘提示：「Gel 甲、人造甲、剝落嘅指甲油同戒指下面都係細菌溫床，WHO 指引要求天然短甲（短過 0.5 cm）同唔戴手飾。」',
+          explanation: '研究證實人造指甲、凝膠美甲及戒指手錶下方容易藏匿革蘭氏陰性桿菌及真菌。WHO 建議臨床人員<strong>保持天然指甲短潔（≤ 0.5 厘米）</strong>，且工作時避免佩戴人造甲及手部飾物。'
+        },
+        {
+          topic: '消毒科學 · ABHR 有效濃度',
+          question: '根據世界衛生組織（WHO）及香港衛生防護中心（CHP）指引，臨床使用的酒精搓手液（ABHR）其有效酒精濃度一般應為多少？',
+          options: [
+            '30% 至 40%',
+            '50% 至 55%',
+            '70% 至 80%',
+            '99% 至 100% 純酒精'
+          ],
+          correct: 2,
+          icnHint: '陳姑娘提示：「唔係濃度越高越好！太高濃度會揮發得太快令細菌表面蛋白即刻凝固，反而滲唔入去；醫院標準係七至八成左右。」',
+          explanation: '<strong>70% 至 80%</strong> 濃度的酒精（乙醇或異丙醇）最具殺菌效能，適量水分有助酒精滲透微生物細胞膜並使蛋白質變性；99% 純酒精揮發過快反而會減弱殺菌效果。'
+        },
+        {
+          topic: '終極情境題 · 病人區 (Patient Zone) 🏆',
+          question: '一名護士替病人量度完血壓（未接觸體液）後準備離開，順手拉高同一位病人的床欄並整理床頭桌水杯。根據 WHO「潔手五時刻」，她離開病人區時應如何處理？',
+          options: [
+            '剛才已完成護理程序，返回護士站才洗手便可',
+            '最後只觸碰了床欄和水杯，未再接觸病人皮膚，無需潔手',
+            '必須立即執行手部衛生（涵蓋「接觸病人後」及「接觸病人周圍環境後」）',
+            '只需用普通濕紙巾抹拭手指即可'
+          ],
+          correct: 2,
+          icnHint: '陳姑娘提示：「病床護欄、床頭桌全部都屬於『病人周圍環境（Patient Zone）』，離開之前無論最後摸過病人定床邊物品，都必須即刻潔手！」',
+          explanation: '病床護欄、床頭桌及呼叫鈴等均屬<strong>病人周圍環境（Patient Zone）</strong>，常帶有病人身上的微生物。離開病人區前必須立即潔手（時刻 4 及時刻 5），防止將病原體帶往醫院其他區域。'
+        }
+      ];
+
+      /* =========================================================================
+       *  SYNTHESIZED TV-SHOW SOUND ENGINE (Web Audio API - Zero External Files)
+       * ========================================================================= */
+      const SoundFX = {
+        enabled: true,
+        ctx: null,
+        ensureCtx() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        tone(freq, startOffset, duration, type = 'sine', volume = 0.14) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + startOffset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        },
+        playStart() {
+          // Dramatic Millionaire studio chord swell
+          [196, 246.94, 293.66, 392, 493.88].forEach((f, i) => {
+            this.tone(f, i * 0.07, 0.65, 'triangle', 0.12);
+          });
+        },
+        playLock() {
+          // Iconic low suspense pulse when locking in an answer
+          this.tone(130.81, 0, 0.35, 'sawtooth', 0.09);
+          this.tone(196.0, 0.02, 0.35, 'triangle', 0.11);
+          this.tone(146.83, 0.38, 0.38, 'triangle', 0.1);
+        },
+        playCorrect() {
+          // Uplifting major brass-like chime
+          this.tone(523.25, 0, 0.16, 'triangle', 0.15);
+          this.tone(659.25, 0.11, 0.18, 'triangle', 0.15);
+          this.tone(783.99, 0.22, 0.22, 'triangle', 0.16);
+          this.tone(1046.5, 0.34, 0.45, 'sine', 0.16);
+        },
+        playWrong() {
+          // Gentle dramatic descending minor tone
+          this.tone(311.13, 0, 0.24, 'sawtooth', 0.08);
+          this.tone(277.18, 0.2, 0.28, 'sawtooth', 0.08);
+          this.tone(220.0, 0.42, 0.45, 'triangle', 0.11);
+        },
+        playLifeline() {
+          this.tone(587.33, 0, 0.12, 'sine', 0.13);
+          this.tone(880.0, 0.1, 0.22, 'sine', 0.14);
+          this.tone(1174.66, 0.2, 0.3, 'triangle', 0.12);
+        },
+        playVictory() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.12, 0.24, 0.38, 0.56, 0.70];
+          const durs  = [0.15, 0.15, 0.16, 0.22, 0.16, 0.65];
+          notes.forEach((n, i) => this.tone(n, times[i], durs[i], 'triangle', 0.15));
+        }
+      };
+
+      /* =========================================================================
+       *  STATE & STORAGE HELPERS
+       * ========================================================================= */
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.settings);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            passScore: Number(parsed.passScore) || 7,
+            adminPin: parsed.adminPin || '0505',
+            sheetUrl: parsed.sheetUrl || DEFAULT_GOOGLE_SHEET_URL
+          };
+        } catch {
+          return { passScore: 7, adminPin: '0505', sheetUrl: DEFAULT_GOOGLE_SHEET_URL };
+        }
+      }
+
+      function saveSettings(next) {
+        state.settings = { ...state.settings, ...next };
+        try {
+          localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+        } catch {}
+        syncPassRuleLabels();
+      }
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.records);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveRecords(list) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.records, JSON.stringify(list));
+        } catch {}
+      }
+
+      const state = {
+        settings: loadSettings(),
+        player: null,
+        currentIndex: 0,
+        answers: [], // { qIndex, selected, correct, isRight }
+        lifelines: { fifty: false, audience: false, phone: false },
+        eliminatedOpts: [],
+        locked: false,
+        startedAt: 0
+      };
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      /* =========================================================================
+       *  DOM REFERENCES
+       * ========================================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      const screens = {
+        lobby: $('screenLobby'),
+        game: $('screenGame'),
+        result: $('screenResult')
+      };
+
+      function showScreen(key) {
+        Object.values(screens).forEach((el) => el.classList.remove('active'));
+        screens[key].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function syncPassRuleLabels() {
+        const ps = state.settings.passScore;
+        $('lobbyPassRule').textContent = `≥ ${ps} 題`;
+        $('ladderPassBadge').textContent = `答對 ${ps} 題即抽獎`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDuration(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function formatNow() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      function generateTicketCode() {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        return `HH05-${rand}`;
+      }
+
+      /* =========================================================================
+       *  AUDIO TOGGLE
+       * ========================================================================= */
+      $('audioToggleBtn').addEventListener('click', () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        $('audioIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+        $('audioLabel').textContent = SoundFX.enabled ? '音效開' : '已靜音';
+        $('audioToggleBtn').classList.toggle('muted', !SoundFX.enabled);
+        if (SoundFX.enabled) SoundFX.playLifeline();
+      });
+
+      /* =========================================================================
+       *  SCREEN 1: REGISTRATION FORM
+       * ========================================================================= */
+      $('selectDept').addEventListener('change', (e) => {
+        const isOther = e.target.value === '__OTHER__';
+        $('otherDeptWrap').style.display = isOther ? 'block' : 'none';
+        if (isOther) $('inputOtherDept').focus();
+      });
+
+      $('regForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('inputName').value.trim();
+        const staffId = $('inputStaffId').value.trim().toUpperCase();
+        const deptSel = $('selectDept').value;
+        const department = deptSel === '__OTHER__' ? $('inputOtherDept').value.trim() : deptSel;
+        const phone = $('inputPhone').value.trim();
+        const errEl = $('regError');
+
+        if (!name || !staffId || !department || !phone) {
+          errEl.textContent = '請完整填寫姓名、員工編號、工作部門及聯絡電話。';
+          errEl.classList.add('show');
+          return;
+        }
+        const digitsOnly = phone.replace(/[\s\-()+]/g, '');
+        if (!/^\d{4,12}$/.test(digitsOnly)) {
+          errEl.textContent = '請輸入有效的聯絡電話或醫院內線（4 至 12 位數字）。';
+          errEl.classList.add('show');
+          return;
+        }
+
+        errEl.classList.remove('show');
+        state.player = { name, staffId, department, phone };
+        startQuiz();
+      });
+
+      /* =========================================================================
+       *  SCREEN 2: GAME LOGIC
+       * ========================================================================= */
+      function startQuiz() {
+        state.currentIndex = 0;
+        state.answers = [];
+        state.lifelines = { fifty: false, audience: false, phone: false };
+        state.eliminatedOpts = [];
+        state.locked = false;
+        state.startedAt = Date.now();
+
+        $('playerPillText').innerHTML = `<strong>${escapeHtml(state.player.name)}</strong> · ${escapeHtml(state.player.staffId)}`;
+        $('playerPill').classList.add('show');
+
+        updateLifelineButtons();
+        showScreen('game');
+        SoundFX.playStart();
+        renderQuestion();
+      }
+
+      function computeEarnedPrize() {
+        const correctCount = state.answers.filter((a) => a.isRight).length;
+        if (correctCount === 0) return { amount: 0, label: 'HK$ 0' };
+        const tier = PRIZE_LADDER[correctCount - 1];
+        return { amount: tier.amount, label: tier.label };
+      }
+
+      function renderLadder() {
+        const renderTo = (ul) => {
+          ul.innerHTML = '';
+          for (let i = PRIZE_LADDER.length - 1; i >= 0; i--) {
+            const tier = PRIZE_LADDER[i];
+            const ans = state.answers.find((a) => a.qIndex === i);
+            const li = document.createElement('li');
+            let cls = 'ladder-row';
+            if (tier.milestone) cls += ' milestone';
+            if (i === state.currentIndex && !ans) cls += ' current';
+            else if (ans && ans.isRight) cls += ' passed';
+            else if (ans && !ans.isRight) cls += ' missed';
+            else if (i === state.currentIndex) cls += ' current';
+
+            let mark = tier.milestone ? '★' : '◆';
+            if (ans) mark = ans.isRight ? '✓' : '✗';
+
+            li.className = cls;
+            li.innerHTML = `
+              <span class="ladder-left">
+                <span class="ladder-num">${tier.q}</span>
+                <span class="ladder-mark">${mark}</span>
+              </span>
+              <span>${tier.label}</span>
+            `;
+            ul.appendChild(li);
+          }
+        };
+        renderTo($('ladderDesktopList'));
+        renderTo($('ladderMobileList'));
+      }
+
+      function updateLifelineButtons() {
+        const setBtn = (id, used) => {
+          const btn = $(id);
+          btn.disabled = used || state.locked;
+          btn.classList.toggle('used', used);
+        };
+        setBtn('life5050', state.lifelines.fifty);
+        setBtn('lifeAudience', state.lifelines.audience);
+        setBtn('lifePhone', state.lifelines.phone);
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[state.currentIndex];
+        const tier = PRIZE_LADDER[state.currentIndex];
+        state.eliminatedOpts = [];
+        state.locked = false;
+
+        $('qBadge').textContent = `第 ${state.currentIndex + 1} / ${QUESTIONS.length} 題`;
+        $('qPrizeNow').textContent = tier.label;
+
+        const rightCount = state.answers.filter((a) => a.isRight).length;
+        $('liveCorrect').textContent = rightCount;
+        $('liveMoney').textContent = computeEarnedPrize().label;
+
+        $('questionTopic').textContent = q.topic;
+        $('questionText').textContent = q.question;
+
+        const lp = $('lifelinePanel');
+        lp.classList.remove('show');
+        lp.innerHTML = '';
+
+        const exp = $('explainCard');
+        exp.classList.remove('show', 'is-right', 'is-wrong');
+
+        const grid = $('optionsGrid');
+        grid.innerHTML = '';
+        q.options.forEach((optText, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'option-wrap';
+          wrap.dataset.index = idx;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerHTML = `<span class="opt-key">◆ ${LETTERS[idx]}:</span><span class="opt-text">${escapeHtml(optText)}</span>`;
+          btn.addEventListener('click', () => handleSelectOption(idx));
+
+          wrap.appendChild(btn);
+          grid.appendChild(wrap);
+        });
+
+        updateLifelineButtons();
+        renderLadder();
+      }
+
+      function handleSelectOption(selectedIdx) {
+        if (state.locked) return;
+        state.locked = true;
+        updateLifelineButtons();
+
+        const wraps = Array.from($('optionsGrid').querySelectorAll('.option-wrap'));
+        wraps.forEach((w) => {
+          w.classList.add('disabled');
+          w.querySelector('button').disabled = true;
+        });
+
+        const chosenWrap = wraps[selectedIdx];
+        chosenWrap.classList.add('locked');
+        SoundFX.playLock();
+
+        // Classic Millionaire suspense beat before revealing answer
+        setTimeout(() => {
+          const q = QUESTIONS[state.currentIndex];
+          const isRight = selectedIdx === q.correct;
+
+          chosenWrap.classList.remove('locked');
+          if (isRight) {
+            chosenWrap.classList.add('correct');
+            SoundFX.playCorrect();
+          } else {
+            chosenWrap.classList.add('wrong');
+            wraps[q.correct].classList.add('correct');
+            SoundFX.playWrong();
+          }
+
+          state.answers.push({
+            qIndex: state.currentIndex,
+            selected: selectedIdx,
+            correct: q.correct,
+            isRight
+          });
+
+          const rightCount = state.answers.filter((a) => a.isRight).length;
+          $('liveCorrect').textContent = rightCount;
+          $('liveMoney').textContent = computeEarnedPrize().label;
+          renderLadder();
+
+          // Hide temporary lifeline helper so explanation & Next button stay above the fold
+          $('lifelinePanel').classList.remove('show');
+
+          // Show educational explanation
+          const exp = $('explainCard');
+          exp.classList.add('show', isRight ? 'is-right' : 'is-wrong');
+          $('explainVerdict').textContent = isRight
+            ? `✓ 恭喜答對！正確答案係 ${LETTERS[q.correct]}`
+            : `✕ 差少少！正確答案係 ${LETTERS[q.correct]}：${q.options[q.correct]}`;
+          $('explainPoints').textContent = isRight
+            ? `已達 ${computeEarnedPrize().label}`
+            : '繼續努力，答埋其餘題目！';
+          $('explainBody').innerHTML = `💡 <strong>手衛生解說：</strong>${q.explanation}`;
+
+          const isLast = state.currentIndex === QUESTIONS.length - 1;
+          $('nextQuestionBtn').textContent = isLast ? '查看最終成績及抽獎編號 →' : '下一題 →';
+          exp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 780);
+      }
+
+      $('nextQuestionBtn').addEventListener('click', () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex += 1;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+
+      /* Keyboard shortcuts: A/B/C/D or 1/2/3/4, Enter for next */
+      document.addEventListener('keydown', (e) => {
+        if (!screens.game.classList.contains('active')) return;
+        if ($('adminModal').classList.contains('show') || $('pinModal').classList.contains('show')) return;
+
+        const key = e.key.toUpperCase();
+        const map = { A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        if (!state.locked && key in map) {
+          const idx = map[key];
+          if (!state.eliminatedOpts.includes(idx)) {
+            handleSelectOption(idx);
+          }
+        } else if (state.locked && e.key === 'Enter' && $('explainCard').classList.contains('show')) {
+          $('nextQuestionBtn').click();
+        }
+      });
+
+      /* =========================================================================
+       *  THREE LIFELINES
+       * ========================================================================= */
+      $('life5050').addEventListener('click', () => {
+        if (state.lifelines.fifty || state.locked) return;
+        state.lifelines.fifty = true;
+        SoundFX.playLifeline();
+
+        const q = QUESTIONS[state.currentIndex];
+        const wrongIndices = [0, 1, 2, 3].filter((i) => i !== q.correct);
+        // Shuffle wrong indices and eliminate 2
+        for (let i = wrongIndices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+        }
+        state.eliminatedOpts = wrongIndices.slice(0, 2);
+
+        const wraps = $('optionsGrid').querySelectorAll('.option-wrap');
+        state.eliminatedOpts.forEach((idx) => {
+          wraps[idx].classList.add('eliminated');
+          wraps[idx].querySelector('button').disabled = true;
+        });
+
+        const lp = $('lifelinePanel');
+        lp.innerHTML = `<div class="lifeline-panel-title">✂️ 已使用「50 : 50」錦囊</div>
+          <div style="font-size:13px;color:var(--text-soft);">系統已幫你刪去兩個錯誤選項（${state.eliminatedOpts.map((i) => LETTERS[i]).sort().join('、')}），餘下二選一！</div>`;
+        lp.classList.add('show');
+        updateLifelineButtons();
+      });
+
+      $('lifeAudience').addEventListener('click', () => {
+        if (state.lifelines.audience || state.locked) return;
+        state.lifelines.audience = true;
+        SoundFX.playLifeline();
+
+        const q = QUESTIONS[state.currentIndex];
+        const activeOpts = [0, 1, 2, 3].filter((i) => !state.eliminatedOpts.includes(i));
+        const pcts = [0, 0, 0, 0];
+
+        // Realistic hospital audience accuracy (higher on early Qs, closer on Q8-10)
+        const baseCorrect = Math.max(54, 82 - state.currentIndex * 3) + Math.floor(Math.random() * 9);
+        pcts[q.correct] = Math.min(89, baseCorrect);
+        let remain = 100 - pcts[q.correct];
+        const others = activeOpts.filter((i) => i !== q.correct);
+        others.forEach((optIdx, idx) => {
+          if (idx === others.length - 1) {
+            pcts[optIdx] = remain;
+          } else {
+            const share = Math.floor(Math.random() * (remain + 1));
+            pcts[optIdx] = share;
+            remain -= share;
+          }
+        });
+
+        const lp = $('lifelinePanel');
+        lp.innerHTML = `
+          <div class="lifeline-panel-title">📊 現場醫護同事投票結果</div>
+          <div class="audience-bars">
+            ${[0, 1, 2, 3].map((i) => `
+              <div class="aud-col" style="${state.eliminatedOpts.includes(i) ? 'opacity:0.25;' : ''}">
+                <div class="aud-pct">${pcts[i]}%</div>
+                <div class="aud-bar-track">
+                  <div class="aud-bar-fill" style="height:${pcts[i]}%;"></div>
+                </div>
+                <div class="aud-letter">${LETTERS[i]}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        lp.classList.add('show');
+        updateLifelineButtons();
+      });
+
+      $('lifePhone').addEventListener('click', () => {
+        if (state.lifelines.phone || state.locked) return;
+        state.lifelines.phone = true;
+        SoundFX.playLifeline();
+
+        const q = QUESTIONS[state.currentIndex];
+        const lp = $('lifelinePanel');
+        lp.innerHTML = `
+          <div class="lifeline-panel-title">📞 正在通話：感染控制組（ICT）陳姑娘</div>
+          <div class="icn-quote">${escapeHtml(q.icnHint)}</div>
+        `;
+        lp.classList.add('show');
+        updateLifelineButtons();
+      });
+
+      /* =========================================================================
+       *  SCREEN 3: RESULTS, SAVING & GOOGLE SHEETS SYNC
+       * ========================================================================= */
+      async function finishQuiz() {
+        const durationSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+        const score = state.answers.filter((a) => a.isRight).length;
+        const prize = computeEarnedPrize();
+        const qualified = score >= state.settings.passScore;
+        const ticketCode = generateTicketCode();
+
+        const usedNames = [];
+        if (state.lifelines.fifty) usedNames.push('50:50');
+        if (state.lifelines.audience) usedNames.push('問觀眾');
+        if (state.lifelines.phone) usedNames.push('致電ICN');
+        const lifelinesUsed = usedNames.length ? usedNames.join('、') : '無';
+
+        const record = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          timestamp: formatNow(),
+          ticketCode,
+          name: state.player.name,
+          staffId: state.player.staffId,
+          department: state.player.department,
+          phone: state.player.phone,
+          score,
+          totalQuestions: QUESTIONS.length,
+          prizeAmount: prize.amount,
+          prizeLabel: prize.label,
+          qualified,
+          lifelinesUsed,
+          durationSec,
+          synced: false
+        };
+
+        // Rank & copy
+        let trophy = '💪';
+        let rank = '潔手進修勇士';
+        let subtitle = `你今次答對了 ${score} 題（達 ${state.settings.passScore} 題即獲抽獎資格），不妨重溫下方解說後再挑戰一次！`;
+
+        if (score === 10) {
+          trophy = '🏆';
+          rank = '百萬潔手大滿貫！';
+          subtitle = '全中 10 題！你對醫院手衛生及感染控制瞭如指掌，堪稱全院潔手典範！';
+        } else if (score >= 8) {
+          trophy = '🥇';
+          rank = '感染控制金獎達人';
+          subtitle = `出色表現！答對 ${score} / 10 題，成功守護病人與同事安全！`;
+        } else if (qualified) {
+          trophy = '🥈';
+          rank = '潔手守護先鋒';
+          subtitle = `恭喜達標！你已答對 ${score} / 10 題，順利取得手衛生日大獎抽獎資格！`;
+        }
+
+        $('resultTrophy').textContent = trophy;
+        $('resultRank').textContent = rank;
+        $('resultSubtitle').textContent = subtitle;
+        $('resScore').textContent = `${score} / ${QUESTIONS.length}`;
+        $('resPrize').textContent = prize.label;
+        $('resTime').textContent = formatDuration(durationSec);
+
+        const tBox = $('ticketBox');
+        tBox.classList.toggle('not-qualified', !qualified);
+        $('ticketStatus').textContent = qualified
+          ? '🎉 恭喜！你已成功獲得「5月手衛生日大獎」抽獎資格'
+          : `📌 尚差 ${state.settings.passScore - score} 題達標（可重溫解說後再次挑戰！）`;
+        $('ticketCode').textContent = qualified ? ticketCode : '未達標';
+
+        $('ticketMeta').innerHTML = `
+          <div>參加同事：<strong>${escapeHtml(record.name)}</strong></div>
+          <div>員工編號：<strong>${escapeHtml(record.staffId)}</strong></div>
+          <div>工作部門：<strong>${escapeHtml(record.department)}</strong></div>
+          <div>聯絡電話：<strong>${escapeHtml(record.phone)}</strong></div>
+        `;
+
+        // Render full 10-question review
+        const reviewList = $('reviewList');
+        reviewList.classList.remove('show');
+        $('reviewArrow').textContent = '▼';
+        reviewList.innerHTML = state.answers.map((ans) => {
+          const q = QUESTIONS[ans.qIndex];
+          return `
+            <div class="review-item ${ans.isRight ? '' : 'wrong'}">
+              <div class="review-q">Q${ans.qIndex + 1}. ${escapeHtml(q.question)}</div>
+              <div class="review-ans">
+                你的選擇：<strong>${LETTERS[ans.selected]}. ${escapeHtml(q.options[ans.selected])}</strong>
+                ${ans.isRight ? ' ✅' : ` ❌ ｜ 正確答案：<strong>${LETTERS[ans.correct]}. ${escapeHtml(q.options[ans.correct])}</strong>`}
+              </div>
+              <div class="review-exp">解說：${q.explanation}</div>
+            </div>
+          `;
+        }).join('');
+
+        // Persist locally first
+        const allRecords = loadRecords();
+        allRecords.unshift(record);
+        saveRecords(allRecords);
+
+        showScreen('result');
+
+        if (qualified) {
+          SoundFX.playVictory();
+          launchConfetti();
+        }
+
+        // Optional Google Sheets webhook sync
+        const syncEl = $('syncStatus');
+        const sheetUrl = (state.settings.sheetUrl || '').trim();
+        if (sheetUrl) {
+          syncEl.textContent = '☁️ 正在同步成績至活動雲端試算表...';
+          try {
+            await fetch(sheetUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(record)
+            });
+            record.synced = true;
+            saveRecords(allRecords);
+            syncEl.textContent = '☁️ 成績已記錄於本機並傳送至 Google 試算表 ✓';
+          } catch {
+            syncEl.textContent = '💾 成績已安全儲存在本機紀錄（雲端試算表連線稍後可由管理員匯出 CSV）';
+          }
+        } else {
+          syncEl.textContent = '💾 成績已儲存至本機活動紀錄（管理員可於後台一鍵匯出 Excel / CSV）';
+        }
+      }
+
+      $('reviewToggleBtn').addEventListener('click', () => {
+        const list = $('reviewList');
+        const open = list.classList.toggle('show');
+        $('reviewArrow').textContent = open ? '▲' : '▼';
+      });
+
+      $('replaySameBtn').addEventListener('click', () => {
+        if (!state.player) {
+          showScreen('lobby');
+          return;
+        }
+        startQuiz();
+      });
+
+      $('newPlayerBtn').addEventListener('click', () => {
+        state.player = null;
+        $('playerPill').classList.remove('show');
+        $('regForm').reset();
+        $('otherDeptWrap').style.display = 'none';
+        showScreen('lobby');
+      });
+
+      /* =========================================================================
+       *  MOBILE LADDER MODAL
+       * ========================================================================= */
+      $('mobileLadderOpenBtn').addEventListener('click', () => {
+        $('mobileLadderModal').classList.add('show');
+      });
+      $('mobileLadderCloseBtn').addEventListener('click', () => {
+        $('mobileLadderModal').classList.remove('show');
+      });
+      $('mobileLadderModal').addEventListener('click', (e) => {
+        if (e.target === $('mobileLadderModal')) $('mobileLadderModal').classList.remove('show');
+      });
+
+      /* =========================================================================
+       *  ADMIN PANEL (PIN GATE, RECORDS, CSV EXPORT, LUCKY DRAW, GOOGLE SHEETS)
+       * ========================================================================= */
+      $('adminOpenBtn').addEventListener('click', () => {
+        $('pinInput').value = '';
+        $('pinError').classList.remove('show');
+        $('pinModal').classList.add('show');
+        setTimeout(() => $('pinInput').focus(), 60);
+      });
+
+      $('pinCloseBtn').addEventListener('click', () => $('pinModal').classList.remove('show'));
+      $('pinModal').addEventListener('click', (e) => {
+        if (e.target === $('pinModal')) $('pinModal').classList.remove('show');
+      });
+
+      $('pinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if ($('pinInput').value.trim() === state.settings.adminPin) {
+          $('pinModal').classList.remove('show');
+          openAdminDashboard();
+        } else {
+          $('pinError').classList.add('show');
+          $('pinInput').select();
+        }
+      });
+
+      function openAdminDashboard() {
+        $('sheetUrlInput').value = state.settings.sheetUrl || '';
+        $('settingPassScore').value = state.settings.passScore;
+        $('settingPin').value = '';
+        $('sheetSaveMsg').textContent = '';
+        $('settingsSaveMsg').textContent = '';
+        renderAdminTable();
+        updateDrawPoolInfo();
+        $('adminModal').classList.add('show');
+      }
+
+      $('adminCloseBtn').addEventListener('click', () => $('adminModal').classList.remove('show'));
+      $('adminModal').addEventListener('click', (e) => {
+        if (e.target === $('adminModal')) $('adminModal').classList.remove('show');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.admin-pane').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          $(`tab-${btn.dataset.tab}`).classList.add('active');
+          if (btn.dataset.tab === 'draw') updateDrawPoolInfo();
+        });
+      });
+
+      function renderAdminTable() {
+        const records = loadRecords();
+        const total = records.length;
+        const qual = records.filter((r) => r.qualified).length;
+        const avg = total ? (records.reduce((s, r) => s + r.score, 0) / total).toFixed(1) : '0.0';
+        const passRate = total ? Math.round((qual / total) * 100) : 0;
+
+        $('kpiTotal').textContent = total;
+        $('kpiQualified').textContent = qual;
+        $('kpiAvg').textContent = avg;
+        $('kpiPassRate').textContent = `${passRate}%`;
+
+        const q = $('adminSearch').value.trim().toLowerCase();
+        const qualOnly = $('filterQualifiedOnly').checked;
+
+        const filtered = records.filter((r) => {
+          if (qualOnly && !r.qualified) return false;
+          if (!q) return true;
+          return [r.name, r.staffId, r.department, r.phone, r.ticketCode]
+            .some((v) => String(v || '').toLowerCase().includes(q));
+        });
+
+        const tbody = $('adminTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:24px;">暫無符合條件的參加紀錄（可按「加入示範資料」預覽匯出及抽獎功能）</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((r) => `
+          <tr>
+            <td>${escapeHtml(r.timestamp)}</td>
+            <td><strong>${escapeHtml(r.qualified ? r.ticketCode : '—')}</strong></td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.staffId)}</td>
+            <td>${escapeHtml(r.department)}</td>
+            <td>${escapeHtml(r.phone)}</td>
+            <td><strong>${r.score} / ${r.totalQuestions}</strong></td>
+            <td>${r.qualified ? '<span class="badge-pass">合資格</span>' : '<span class="badge-fail">未達標</span>'}</td>
+            <td>${formatDuration(r.durationSec || 0)}</td>
+          </tr>
+        `).join('');
+      }
+
+      $('adminSearch').addEventListener('input', renderAdminTable);
+      $('filterQualifiedOnly').addEventListener('change', renderAdminTable);
+
+      /* CSV Export with UTF-8 BOM for flawless Traditional Chinese in Excel */
+      $('exportCsvBtn').addEventListener('click', () => {
+        const records = loadRecords();
+        if (!records.length) {
+          alert('暫時沒有參加紀錄可以匯出。');
+          return;
+        }
+        const headers = [
+          '提交時間', '抽獎編號', '姓名', '員工編號', '工作部門',
+          '聯絡電話', '答對題數', '總題數', '最高獎金', '抽獎資格',
+          '已用錦囊', '作答時間(秒)', '雲端同步'
+        ];
+        const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = records.map((r) => [
+          r.timestamp,
+          r.qualified ? r.ticketCode : '',
+          r.name,
+          r.staffId,
+          r.department,
+          r.phone,
+          r.score,
+          r.totalQuestions,
+          r.prizeLabel,
+          r.qualified ? '合資格' : '未達標',
+          r.lifelinesUsed,
+          r.durationSec,
+          r.synced ? '已同步' : '本機'
+        ].map(csvCell).join(','));
+
+        const csvContent = '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const stamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `手衛生日有獎問答紀錄_${stamp}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      /* Seed Demo Data for organizer testing */
+      $('seedDemoBtn').addEventListener('click', () => {
+        const samples = [
+          { name: '李佩珊', staffId: 'HA20418', department: '內科部 (Medicine)', phone: '9123 4567', score: 10, durationSec: 74, lifelinesUsed: '無' },
+          { name: '張志豪', staffId: 'HA31092', department: '急症室 (A&E)', phone: '9876 5432', score: 9, durationSec: 88, lifelinesUsed: '50:50' },
+          { name: '黃家欣', staffId: 'HA19855', department: '深切治療部 (ICU / HDU)', phone: '6234 5678', score: 8, durationSec: 102, lifelinesUsed: '問觀眾、致電ICN' },
+          { name: '陳俊傑', staffId: 'HA44510', department: '藥劑部 (Pharmacy)', phone: '內線 3412', score: 6, durationSec: 95, lifelinesUsed: '50:50、問觀眾' }
+        ];
+        const existing = loadRecords();
+        const nowStr = formatNow();
+        samples.forEach((s, idx) => {
+          const qualified = s.score >= state.settings.passScore;
+          existing.push({
+            id: `demo_${Date.now()}_${idx}`,
+            timestamp: nowStr,
+            ticketCode: `HH05-${5100 + idx}`,
+            ...s,
+            totalQuestions: 10,
+            prizeAmount: PRIZE_LADDER[s.score - 1].amount,
+            prizeLabel: PRIZE_LADDER[s.score - 1].label,
+            qualified,
+            synced: false
+          });
+        });
+        saveRecords(existing);
+        renderAdminTable();
+        updateDrawPoolInfo();
+      });
+
+      $('clearRecordsBtn').addEventListener('click', () => {
+        if (!confirm('確定要清空本機儲存的所有參加紀錄嗎？建議先匯出 CSV 備份。')) return;
+        saveRecords([]);
+        renderAdminTable();
+        updateDrawPoolInfo();
+      });
+
+      /* Built-in Live Lucky Draw */
+      function getUniqueQualifiedPool() {
+        const records = loadRecords().filter((r) => r.qualified);
+        const byStaff = new Map();
+        records.forEach((r) => {
+          const key = (r.staffId || r.name).toUpperCase();
+          if (!byStaff.has(key)) byStaff.set(key, r);
+        });
+        return Array.from(byStaff.values());
+      }
+
+      function updateDrawPoolInfo() {
+        const pool = getUniqueQualifiedPool();
+        $('drawPoolInfo').textContent = `目前合資格且已按員工編號去重的抽獎名單：共 ${pool.length} 位同事。`;
+      }
+
+      let drawSpinning = false;
+      $('spinDrawBtn').addEventListener('click', () => {
+        if (drawSpinning) return;
+        const pool = getUniqueQualifiedPool();
+        if (!pool.length) {
+          $('drawWinnerName').textContent = '暫無合資格名單';
+          $('drawWinnerInfo').textContent = '請先有達標參加者（或按「加入示範資料」測試抽獎機）';
+          return;
+        }
+        drawSpinning = true;
+        SoundFX.playStart();
+        let ticks = 0;
+        const maxTicks = 22;
+        const timer = setInterval(() => {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          $('drawWinnerName').textContent = `${pick.name}（${pick.staffId}）`;
+          $('drawWinnerInfo').textContent = `${pick.department} · 抽獎編號 ${pick.ticketCode}`;
+          ticks++;
+          if (ticks >= maxTicks) {
+            clearInterval(timer);
+            const winner = pool[Math.floor(Math.random() * pool.length)];
+            $('drawWinnerName').textContent = `🎉 ${winner.name}（${winner.staffId}）`;
+            $('drawWinnerInfo').textContent = `${winner.department} ｜ 電話：${winner.phone} ｜ 抽獎編號：${winner.ticketCode}（答對 ${winner.score}/10 題）`;
+            SoundFX.playVictory();
+            launchConfetti();
+            drawSpinning = false;
+          }
+        }, 75);
+      });
+
+      /* Google Sheets & Settings handlers */
+      $('saveSheetUrlBtn').addEventListener('click', () => {
+        const url = $('sheetUrlInput').value.trim();
+        saveSettings({ sheetUrl: url });
+        $('sheetSaveMsg').textContent = url
+          ? '✓ 已儲存 Google Sheets 連結！之後提交的紀錄將自動傳送至試算表。'
+          : '✓ 已清除雲端連結，目前將只儲存於本機瀏覽器。';
+      });
+
+      $('copyGasCodeBtn').addEventListener('click', async () => {
+        const code = $('gasCodePre').textContent;
+        try {
+          await navigator.clipboard.writeText(code);
+          $('sheetSaveMsg').textContent = '✓ 已複製 Google Apps Script 程式碼！';
+        } catch {
+          $('sheetSaveMsg').textContent = '請手動選取下方程式碼並複製。';
+        }
+      });
+
+      $('saveSettingsBtn').addEventListener('click', () => {
+        const passScore = Math.min(10, Math.max(1, parseInt($('settingPassScore').value, 10) || 7));
+        const newPin = $('settingPin').value.trim();
+        const update = { passScore };
+        if (newPin.length >= 4) update.adminPin = newPin;
+        saveSettings(update);
+        $('settingPin').value = '';
+        $('settingsSaveMsg').textContent = `✓ 已更新設定（抽獎達標門檻：${passScore} 題${newPin.length >= 4 ? '，密碼已更新' : ''}）`;
+      });
+
+      /* =========================================================================
+       *  CELEBRATION CONFETTI ANIMATION
+       * ========================================================================= */
+      function launchConfetti() {
+        const canvas = $('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#ffe699', '#e5b84b', '#38bdf8', '#4ade80', '#ffffff'];
+        const pieces = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        let frame = 0;
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frame++;
+          if (frame < 150) {
+            requestAnimationFrame(draw);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      // Initialize dynamic labels
+      syncPassRuleLabels();
+    })();
+  </script>
+</body>
+</html>
