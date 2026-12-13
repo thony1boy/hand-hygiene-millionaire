@@ -1518,37 +1518,14 @@
                   <input id="inputName" type="text" placeholder="例如：陳大文" autocomplete="name" required />
                 </div>
                 <div class="field">
-                  <label for="inputStaffId">員工編號 (Staff ID)<span class="req">*</span></label>
-                  <input id="inputStaffId" type="text" placeholder="例如：HA12345" required />
+                  <label for="inputStaffId">員工編號 (6 位數字)<span class="req">*</span></label>
+                  <input id="inputStaffId" type="text" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="例如：123456" required />
                 </div>
               </div>
 
               <div class="field">
-                <label for="selectDept">工作部門 (Department)<span class="req">*</span></label>
-                <select id="selectDept" required>
-                  <option value="">請選擇所屬部門...</option>
-                  <option value="內科部 (Medicine)">內科部 (Medicine)</option>
-                  <option value="外科部 (Surgery)">外科部 (Surgery)</option>
-                  <option value="急症室 (A&amp;E)">急症室 (A&amp;E)</option>
-                  <option value="深切治療部 (ICU / HDU)">深切治療部 (ICU / HDU)</option>
-                  <option value="骨科及創傷科 (O&amp;T)">骨科及創傷科 (O&amp;T)</option>
-                  <option value="兒科 (Paediatrics)">兒科 (Paediatrics)</option>
-                  <option value="婦產科 (O&amp;G)">婦產科 (O&amp;G)</option>
-                  <option value="手術室及麻醉科 (OT / Anaesthesia)">手術室及麻醉科 (OT / Anaesthesia)</option>
-                  <option value="專科門診部 (SOPD)">專科門診部 (SOPD)</option>
-                  <option value="藥劑部 (Pharmacy)">藥劑部 (Pharmacy)</option>
-                  <option value="放射診斷部 (Radiology)">放射診斷部 (Radiology)</option>
-                  <option value="專職醫療部 (Allied Health - PT/OT/ST)">專職醫療部 (Allied Health - PT/OT/ST)</option>
-                  <option value="病理及化驗部 (Pathology)">病理及化驗部 (Pathology)</option>
-                  <option value="感染控制組 (ICT)">感染控制組 (ICT)</option>
-                  <option value="行政及支援服務部 (Admin &amp; Support)">行政及支援服務部 (Admin &amp; Support)</option>
-                  <option value="__OTHER__">其他部門（請自行填寫）</option>
-                </select>
-              </div>
-
-              <div id="otherDeptWrap" class="field" style="display:none;">
-                <label for="inputOtherDept">請輸入工作部門<span class="req">*</span></label>
-                <input id="inputOtherDept" type="text" placeholder="例如：中央消毒物品供應部 (CSSD)" />
+                <label for="inputDept">工作部門 (Department)<span class="req">*</span></label>
+                <input id="inputDept" type="text" placeholder="例如：內科病房 5A / 急症室 / 藥劑部" required />
               </div>
 
               <div class="field">
@@ -1714,8 +1691,8 @@
       </div>
       <form id="pinForm" class="form-grid">
         <div class="field">
-          <label for="pinInput">請輸入管理員密碼（預設：0505）</label>
-          <input id="pinInput" type="password" inputmode="numeric" placeholder="輸入 4 位數字密碼" autocomplete="off" required />
+          <label for="pinInput">請輸入管理員密碼</label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="請輸入管理員密碼" autocomplete="off" required />
         </div>
         <div id="pinError" class="form-error">密碼不正確，請重試。</div>
         <button class="btn-gold" type="submit">進入管理員後台</button>
@@ -2196,23 +2173,25 @@
       /* =========================================================================
        *  SCREEN 1: REGISTRATION FORM
        * ========================================================================= */
-      $('selectDept').addEventListener('change', (e) => {
-        const isOther = e.target.value === '__OTHER__';
-        $('otherDeptWrap').style.display = isOther ? 'block' : 'none';
-        if (isOther) $('inputOtherDept').focus();
+      $('inputStaffId').addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
       });
 
       $('regForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = $('inputName').value.trim();
-        const staffId = $('inputStaffId').value.trim().toUpperCase();
-        const deptSel = $('selectDept').value;
-        const department = deptSel === '__OTHER__' ? $('inputOtherDept').value.trim() : deptSel;
+        const staffId = $('inputStaffId').value.trim();
+        const department = $('inputDept').value.trim();
         const phone = $('inputPhone').value.trim();
         const errEl = $('regError');
 
         if (!name || !staffId || !department || !phone) {
           errEl.textContent = '請完整填寫姓名、員工編號、工作部門及聯絡電話。';
+          errEl.classList.add('show');
+          return;
+        }
+        if (!/^\d{6}$/.test(staffId)) {
+          errEl.textContent = '員工編號必須由 6 個數字組成（例如：123456）。';
           errEl.classList.add('show');
           return;
         }
@@ -2663,7 +2642,6 @@
         state.player = null;
         $('playerPill').classList.remove('show');
         $('regForm').reset();
-        $('otherDeptWrap').style.display = 'none';
         showScreen('lobby');
       });
 
@@ -2823,10 +2801,10 @@
       /* Seed Demo Data for organizer testing */
       $('seedDemoBtn').addEventListener('click', () => {
         const samples = [
-          { name: '李佩珊', staffId: 'HA20418', department: '內科部 (Medicine)', phone: '9123 4567', score: 10, durationSec: 74, lifelinesUsed: '無' },
-          { name: '張志豪', staffId: 'HA31092', department: '急症室 (A&E)', phone: '9876 5432', score: 9, durationSec: 88, lifelinesUsed: '50:50' },
-          { name: '黃家欣', staffId: 'HA19855', department: '深切治療部 (ICU / HDU)', phone: '6234 5678', score: 8, durationSec: 102, lifelinesUsed: '問觀眾、致電ICN' },
-          { name: '陳俊傑', staffId: 'HA44510', department: '藥劑部 (Pharmacy)', phone: '內線 3412', score: 6, durationSec: 95, lifelinesUsed: '50:50、問觀眾' }
+          { name: '李佩珊', staffId: '204185', department: '內科病房 5A', phone: '9123 4567', score: 10, durationSec: 74, lifelinesUsed: '無' },
+          { name: '張志豪', staffId: '310924', department: '急症室 (A&E)', phone: '9876 5432', score: 9, durationSec: 88, lifelinesUsed: '50:50' },
+          { name: '黃家欣', staffId: '198551', department: '深切治療部 (ICU)', phone: '6234 5678', score: 8, durationSec: 102, lifelinesUsed: '問觀眾、致電ICN' },
+          { name: '陳俊傑', staffId: '445108', department: '藥劑部', phone: '內線 3412', score: 6, durationSec: 95, lifelinesUsed: '50:50、問觀眾' }
         ];
         const existing = loadRecords();
         const nowStr = formatNow();
