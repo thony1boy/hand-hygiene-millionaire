@@ -1717,6 +1717,8 @@
 
       <!-- Tab 1: Records & CSV Export -->
       <div id="tab-records" class="admin-pane active">
+        <div id="adminSourceBanner" style="font-size:12px;color:#e2e8f0;padding:9px 12px;border-radius:10px;border:1px solid rgba(229,184,75,0.45);background:rgba(120,80,14,0.25);margin-bottom:12px;line-height:1.5;"></div>
+
         <div class="kpi-grid">
           <div class="kpi-card"><div id="kpiTotal" class="kpi-num">0</div><div class="kpi-lbl">總參與人次</div></div>
           <div class="kpi-card"><div id="kpiQualified" class="kpi-num">0</div><div class="kpi-lbl">合資格抽獎</div></div>
@@ -1729,9 +1731,10 @@
           <label style="font-size:12px;display:flex;align-items:center;gap:5px;cursor:pointer;">
             <input id="filterQualifiedOnly" type="checkbox" /> 只顯示合資格
           </label>
+          <button id="refreshCloudBtn" class="btn-sm" type="button" style="display:none;">🔄 重新整理雲端</button>
           <button id="exportCsvBtn" class="btn-sm primary" type="button">📥 匯出 Excel / CSV</button>
           <button id="seedDemoBtn" class="btn-sm" type="button">✨ 加入示範資料</button>
-          <button id="clearRecordsBtn" class="btn-sm danger" type="button">🗑️ 清空紀錄</button>
+          <button id="clearRecordsBtn" class="btn-sm danger" type="button">🗑️ 清空本機</button>
         </div>
 
         <div class="table-wrap">
@@ -1781,30 +1784,71 @@
           <div id="sheetSaveMsg" style="font-size:13px;color:var(--ok-bright);"></div>
 
           <div style="font-size:13px;color:var(--text-soft);line-height:1.65;">
-            <strong style="color:var(--gold-bright);">4 步連接 Google Sheets（免費、免伺服器，適合全院同事手機掃 QR Code 玩）：</strong><br />
+            <strong style="color:var(--gold-bright);">4 步連接 Google Sheets（免費、雙向同步，全部手機集中收表＋後台統一睇晒）：</strong><br />
             1. 開啟一個新的 Google 試算表（Google Sheets），點選上方選單「擴充功能」→「Apps Script」。<br />
             2. 貼上下方程式碼並儲存，再按右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式 (Web App)」。<br />
             3. 「執行身分」選「我」，「誰可以存取」選「所有人 (Anyone)」，按部署並複製產生的網址。<br />
-            4. 將網址貼到上方輸入欄（或直接填入 HTML 檔案頂部的 <code>DEFAULT_GOOGLE_SHEET_URL</code> 常數），以後每位同事提交後會自動實時寫入 Google 試算表！
+            4. 將網址交由程式寫入 <code>DEFAULT_GOOGLE_SHEET_URL</code>（讓所有同事手機自動同步），以後你在任何手機打開管理員後台都能看到全院紀錄！
           </div>
 
-          <pre id="gasCodePre" class="code-block">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  if (sheet.getLastRow() === 0) {
+          <pre id="gasCodePre" class="code-block">var ADMIN_PIN = '0505';
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        '提交時間', '抽獎編號', '姓名', '員工編號', '工作部門',
+        '聯絡電話', '答對題數', '總題數', '最高獎金', '抽獎資格',
+        '已用錦囊', '作答秒數'
+      ]);
+    }
+    var d = JSON.parse(e.postData.contents);
     sheet.appendRow([
-      '提交時間', '抽獎編號', '姓名', '員工編號', '工作部門',
-      '聯絡電話', '答對題數', '總題數', '最高獎金', '抽獎資格',
-      '已用錦囊', '作答秒數'
+      d.timestamp || '', d.qualified ? (d.ticketCode || '') : '',
+      d.name || '', d.staffId ? "'" + String(d.staffId) : '',
+      d.department || '', d.phone ? "'" + String(d.phone) : '',
+      Number(d.score) || 0, Number(d.totalQuestions) || 10,
+      d.prizeLabel || '', d.qualified ? '合資格' : '未達標',
+      d.lifelinesUsed || '無', Number(d.durationSec) || 0
     ]);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
   }
-  var d = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    d.timestamp, d.ticketCode, d.name, d.staffId, d.department,
-    d.phone, d.score, d.totalQuestions, d.prizeLabel,
-    d.qualified ? '合資格' : '未達標', d.lifelinesUsed, d.durationSec
-  ]);
+}
+
+function doGet(e) {
+  var pin = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.pin) ? String(e.parameter.pin) : '';
+  if (pin !== ADMIN_PIN) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'unauthorized' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var values = sheet.getDataRange().getValues();
+  var records = [];
+  for (var i = values.length - 1; i &gt;= 1; i--) {
+    var r = values[i];
+    if (!r[2] &amp;&amp; !r[3]) continue;
+    records.push({
+      timestamp: r[0] instanceof Date
+        ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')
+        : String(r[0] || ''),
+      ticketCode: String(r[1] || ''), name: String(r[2] || ''),
+      staffId: String(r[3] || ''), department: String(r[4] || ''),
+      phone: String(r[5] || ''), score: Number(r[6]) || 0,
+      totalQuestions: Number(r[7]) || 10, prizeLabel: String(r[8] || ''),
+      qualified: String(r[9]) === '合資格', lifelinesUsed: String(r[10] || '無'),
+      durationSec: Number(r[11]) || 0, synced: true
+    });
+  }
   return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .createTextOutput(JSON.stringify({ status: 'ok', records: records }))
     .setMimeType(ContentService.MimeType.JSON);
 }</pre>
         </div>
@@ -2673,9 +2717,71 @@
         if (e.target === $('pinModal')) $('pinModal').classList.remove('show');
       });
 
+      const adminState = {
+        activePin: '',
+        cloudRecords: null,
+        usingCloud: false
+      };
+
+      function getActiveRecords() {
+        return adminState.usingCloud && Array.isArray(adminState.cloudRecords)
+          ? adminState.cloudRecords
+          : loadRecords();
+      }
+
+      function setDataSourceBanner(html, isCloud) {
+        const el = $('adminSourceBanner');
+        if (!el) return;
+        el.innerHTML = html;
+        el.style.borderColor = isCloud ? 'rgba(56, 189, 248, 0.55)' : 'rgba(229, 184, 75, 0.45)';
+        el.style.background = isCloud ? 'rgba(14, 58, 110, 0.45)' : 'rgba(120, 80, 14, 0.25)';
+      }
+
+      async function fetchCloudRecords() {
+        const sheetUrl = (state.settings.sheetUrl || '').trim();
+        const refreshBtn = $('refreshCloudBtn');
+        if (!sheetUrl) {
+          adminState.usingCloud = false;
+          adminState.cloudRecords = null;
+          if (refreshBtn) refreshBtn.style.display = 'none';
+          setDataSourceBanner('📱 <strong>本機模式</strong>：目前尚未連接 Google Sheets，因此僅顯示「這部裝置」的紀錄。如需跨手機集中查看全部同事紀錄，請到「☁️ 串接 Google Sheets」分頁設定。', false);
+          renderAdminTable();
+          updateDrawPoolInfo();
+          return;
+        }
+
+        if (refreshBtn) refreshBtn.style.display = 'inline-block';
+        setDataSourceBanner('☁️ 正在從 Google Sheets 讀取全部裝置的參加紀錄...', true);
+        try {
+          const sep = sheetUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${sheetUrl}${sep}pin=${encodeURIComponent(adminState.activePin)}`, {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          const data = await res.json();
+          if (data && data.status === 'ok' && Array.isArray(data.records)) {
+            adminState.cloudRecords = data.records;
+            adminState.usingCloud = true;
+            setDataSourceBanner(`☁️ <strong>雲端同步模式</strong>：已載入 Google Sheets 全部裝置合共 <strong>${data.records.length}</strong> 筆紀錄（可即時匯出或抽獎）。`, true);
+          } else if (data && data.status === 'unauthorized') {
+            adminState.usingCloud = false;
+            setDataSourceBanner('⚠️ <strong>雲端密碼不符</strong>：Google Apps Script 內的 <code>ADMIN_PIN</code> 與登入密碼不一致，暫時只顯示本機紀錄。', false);
+          } else {
+            throw new Error('Unexpected response');
+          }
+        } catch {
+          adminState.usingCloud = false;
+          setDataSourceBanner('⚠️ <strong>無法讀取雲端紀錄</strong>：請確認 Google Apps Script 已更新至包含 <code>doGet</code> 的最新版並重新部署（暫時顯示本機紀錄）。', false);
+        }
+        renderAdminTable();
+        updateDrawPoolInfo();
+      }
+
       $('pinForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        if ($('pinInput').value.trim() === state.settings.adminPin) {
+        const entered = $('pinInput').value.trim();
+        if (entered === state.settings.adminPin) {
+          adminState.activePin = entered;
           $('pinModal').classList.remove('show');
           openAdminDashboard();
         } else {
@@ -2690,10 +2796,11 @@
         $('settingPin').value = '';
         $('sheetSaveMsg').textContent = '';
         $('settingsSaveMsg').textContent = '';
-        renderAdminTable();
-        updateDrawPoolInfo();
         $('adminModal').classList.add('show');
+        fetchCloudRecords();
       }
+
+      $('refreshCloudBtn').addEventListener('click', fetchCloudRecords);
 
       $('adminCloseBtn').addEventListener('click', () => $('adminModal').classList.remove('show'));
       $('adminModal').addEventListener('click', (e) => {
@@ -2711,7 +2818,7 @@
       });
 
       function renderAdminTable() {
-        const records = loadRecords();
+        const records = getActiveRecords();
         const total = records.length;
         const qual = records.filter((r) => r.qualified).length;
         const avg = total ? (records.reduce((s, r) => s + r.score, 0) / total).toFixed(1) : '0.0';
@@ -2758,7 +2865,7 @@
 
       /* CSV Export with UTF-8 BOM for flawless Traditional Chinese in Excel */
       $('exportCsvBtn').addEventListener('click', () => {
-        const records = loadRecords();
+        const records = getActiveRecords();
         if (!records.length) {
           alert('暫時沒有參加紀錄可以匯出。');
           return;
@@ -2766,7 +2873,7 @@
         const headers = [
           '提交時間', '抽獎編號', '姓名', '員工編號', '工作部門',
           '聯絡電話', '答對題數', '總題數', '最高獎金', '抽獎資格',
-          '已用錦囊', '作答時間(秒)', '雲端同步'
+          '已用錦囊', '作答時間(秒)', '資料來源'
         ];
         const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
         const rows = records.map((r) => [
@@ -2782,7 +2889,7 @@
           r.qualified ? '合資格' : '未達標',
           r.lifelinesUsed,
           r.durationSec,
-          r.synced ? '已同步' : '本機'
+          r.synced ? '雲端' : '本機'
         ].map(csvCell).join(','));
 
         const csvContent = '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\r\n');
@@ -2823,12 +2930,13 @@
           });
         });
         saveRecords(existing);
+        adminState.usingCloud = false;
         renderAdminTable();
         updateDrawPoolInfo();
       });
 
       $('clearRecordsBtn').addEventListener('click', () => {
-        if (!confirm('確定要清空本機儲存的所有參加紀錄嗎？建議先匯出 CSV 備份。')) return;
+        if (!confirm('確定要清空本機儲存的所有參加紀錄嗎？（此操作不會刪除 Google Sheets 上的雲端資料）')) return;
         saveRecords([]);
         renderAdminTable();
         updateDrawPoolInfo();
@@ -2836,7 +2944,7 @@
 
       /* Built-in Live Lucky Draw */
       function getUniqueQualifiedPool() {
-        const records = loadRecords().filter((r) => r.qualified);
+        const records = getActiveRecords().filter((r) => r.qualified);
         const byStaff = new Map();
         records.forEach((r) => {
           const key = (r.staffId || r.name).toUpperCase();
@@ -2847,7 +2955,8 @@
 
       function updateDrawPoolInfo() {
         const pool = getUniqueQualifiedPool();
-        $('drawPoolInfo').textContent = `目前合資格且已按員工編號去重的抽獎名單：共 ${pool.length} 位同事。`;
+        const src = adminState.usingCloud ? '雲端全部裝置' : '本機';
+        $('drawPoolInfo').textContent = `目前合資格且已按員工編號去重的抽獎名單（${src}）：共 ${pool.length} 位同事。`;
       }
 
       let drawSpinning = false;
@@ -2885,8 +2994,9 @@
         const url = $('sheetUrlInput').value.trim();
         saveSettings({ sheetUrl: url });
         $('sheetSaveMsg').textContent = url
-          ? '✓ 已儲存 Google Sheets 連結！之後提交的紀錄將自動傳送至試算表。'
+          ? '✓ 已儲存 Google Sheets 連結！正在同步讀取雲端紀錄...'
           : '✓ 已清除雲端連結，目前將只儲存於本機瀏覽器。';
+        fetchCloudRecords();
       });
 
       $('copyGasCodeBtn').addEventListener('click', async () => {
