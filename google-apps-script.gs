@@ -1,19 +1,34 @@
 /**
- * 5月5日 世界手衛生日《潔手百萬富翁》— Google Sheets 雙向同步指令碼（支援防撞鎖 + PIN 保護讀取）
+ * 5月5日 世界手衛生日《潔手百萬富翁》— 醫院私隱鎖定版「只寫不讀」收表指令碼
  *
- * 使用方法：
- * 1. 開啟 Google Sheets（Google 試算表）→ 選單「擴充功能」→「Apps Script」
- * 2. 貼上本檔案全部程式碼（可自行更改下方 ADMIN_PIN），按儲存
- * 3. 點選右上角「部署」→「新增部署作業」→ 類型選擇「網頁應用程式 (Web App)」
- * 4. 執行身分：我；誰可以存取：所有人 (Anyone) → 按「部署」並複製 Web App 網址
- * 5. 將網址交給系統填入 index.html 頂部的 DEFAULT_GOOGLE_SHEET_URL（或於管理員後台儲存）
+ * 安全設計：
+ * - 僅提供 doPost(e) 寫入功能，完全不設 doGet() 讀取介面。
+ * - 任何公眾或外部人士即使取得 Web App 網址，均無法讀取試算表內任何資料。
+ * - 只有此 Google 試算表擁有者（登入你的 Google 帳號）才可查閱名單及匯出 Excel / CSV。
+ * - 內置 LockService 排隊鎖，防止多人同時提交撞車；保留 0 開頭的 6 位員工編號及電話。
+ *
+ * 更新步驟（保留原有網址，無需更改網頁）：
+ * 1. 貼上本程式碼取代原有內容並按儲存
+ * 2. 右上角「部署」→「管理部署作業」→ 點擊現有部署右上角的鉛筆「編輯」圖示
+ * 3. 版本選擇「新版本」→ 按「部署」即完成鎖定！
  */
-var ADMIN_PIN = '0505';
-
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.tryLock(10000);
   try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'invalid' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var d = JSON.parse(e.postData.contents);
+    if (!d || !d.name || !d.staffId) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'invalid' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     if (sheet.getLastRow() === 0) {
       sheet.appendRow([
@@ -32,19 +47,18 @@ function doPost(e) {
       ]);
     }
 
-    var d = JSON.parse(e.postData.contents);
     sheet.appendRow([
-      d.timestamp || '',
-      d.qualified ? (d.ticketCode || '') : '',
-      d.name || '',
-      d.staffId ? "'" + String(d.staffId) : '',
-      d.department || '',
-      d.phone ? "'" + String(d.phone) : '',
+      String(d.timestamp || ''),
+      d.qualified ? String(d.ticketCode || '') : '',
+      String(d.name || '').slice(0, 80),
+      "'" + String(d.staffId || '').slice(0, 20),
+      String(d.department || '').slice(0, 100),
+      "'" + String(d.phone || '').slice(0, 30),
       Number(d.score) || 0,
       Number(d.totalQuestions) || 10,
-      d.prizeLabel || '',
+      String(d.prizeLabel || ''),
       d.qualified ? '合資格' : '未達標',
-      d.lifelinesUsed || '無',
+      String(d.lifelinesUsed || '無'),
       Number(d.durationSec) || 0
     ]);
 
@@ -54,43 +68,4 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
-}
-
-function doGet(e) {
-  var pin = (e && e.parameter && e.parameter.pin) ? String(e.parameter.pin) : '';
-  if (pin !== ADMIN_PIN) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'unauthorized', message: 'Invalid PIN' }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var values = sheet.getDataRange().getValues();
-  var records = [];
-
-  for (var i = values.length - 1; i >= 1; i--) {
-    var r = values[i];
-    if (!r[2] && !r[3]) continue;
-    records.push({
-      timestamp: r[0] instanceof Date
-        ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')
-        : String(r[0] || ''),
-      ticketCode: String(r[1] || ''),
-      name: String(r[2] || ''),
-      staffId: String(r[3] || ''),
-      department: String(r[4] || ''),
-      phone: String(r[5] || ''),
-      score: Number(r[6]) || 0,
-      totalQuestions: Number(r[7]) || 10,
-      prizeLabel: String(r[8] || ''),
-      qualified: String(r[9]) === '合資格',
-      lifelinesUsed: String(r[10] || '無'),
-      durationSec: Number(r[11]) || 0,
-      synced: true
-    });
-  }
-
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok', records: records }))
-    .setMimeType(ContentService.MimeType.JSON);
 }
